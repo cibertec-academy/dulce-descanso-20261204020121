@@ -74,29 +74,33 @@ public class DlgReponer extends JDialog implements ActionListener {
 		txtCantidad.setColumns(10);
 
 		btnRevisar = new JButton("Revisar");
+		btnRevisar.setIcon(new ImageIcon(DlgReponer.class.getResource("/img/btn_revisar.png")));
 		btnRevisar.addActionListener(this);
-		btnRevisar.setBounds(325, 12, 115, 23);
+		btnRevisar.setBounds(300, 12, 146, 25);
 		getContentPane().add(btnRevisar);
 
 		btnPedir = new JButton("Pedir");
+		btnPedir.setIcon(new ImageIcon(DlgReponer.class.getResource("/img/btn_pedir.png")));
 		btnPedir.addActionListener(this);
-		btnPedir.setBounds(325, 42, 115, 23);
+		btnPedir.setBounds(300, 42, 146, 25);
 		getContentPane().add(btnPedir);
 
 		btnRecibir = new JButton("Recibir");
+		btnRecibir.setIcon(new ImageIcon(DlgReponer.class.getResource("/img/btn_recibir.png")));
 		btnRecibir.addActionListener(this);
-		btnRecibir.setBounds(325, 72, 115, 23);
+		btnRecibir.setBounds(300, 72, 146, 25);
 		getContentPane().add(btnRecibir);
 
 		btnResumen = new JButton("Resumen");
+		btnResumen.setIcon(new ImageIcon(DlgReponer.class.getResource("/img/btn_resumen.png")));
 		btnResumen.addActionListener(this);
-		btnResumen.setBounds(325, 102, 115, 23);
+		btnResumen.setBounds(300, 102, 146, 25);
 		getContentPane().add(btnResumen);
 
 		btnBorrar = new JButton("Borrar");
-		btnBorrar.setIcon(new ImageIcon(DlgReponer.class.getResource("/img/borrar.png")));
+		btnBorrar.setIcon(new ImageIcon(DlgReponer.class.getResource("/img/btn_borrar.png")));
 		btnBorrar.addActionListener(this);
-		btnBorrar.setBounds(325, 132, 115, 23);
+		btnBorrar.setBounds(300, 132, 146, 25);
 		getContentPane().add(btnBorrar);
 
 		scrollPane = new JScrollPane();

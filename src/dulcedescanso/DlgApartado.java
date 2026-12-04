@@ -85,29 +85,33 @@ public class DlgApartado extends JDialog implements ActionListener {
 		txtAbonoSemanal.setColumns(10);
 
 		btnApartar = new JButton("Apartar");
+		btnApartar.setIcon(new ImageIcon(DlgApartado.class.getResource("/img/btn_apartar.png")));
 		btnApartar.addActionListener(this);
-		btnApartar.setBounds(325, 12, 115, 23);
+		btnApartar.setBounds(300, 12, 146, 25);
 		getContentPane().add(btnApartar);
 
 		btnAbonar = new JButton("Abonar");
+		btnAbonar.setIcon(new ImageIcon(DlgApartado.class.getResource("/img/btn_abonar.png")));
 		btnAbonar.addActionListener(this);
-		btnAbonar.setBounds(325, 42, 115, 23);
+		btnAbonar.setBounds(300, 42, 146, 25);
 		getContentPane().add(btnAbonar);
 
 		btnPlan = new JButton("Plan");
+		btnPlan.setIcon(new ImageIcon(DlgApartado.class.getResource("/img/btn_plan.png")));
 		btnPlan.addActionListener(this);
-		btnPlan.setBounds(325, 72, 115, 23);
+		btnPlan.setBounds(300, 72, 146, 25);
 		getContentPane().add(btnPlan);
 
 		btnResumen = new JButton("Resumen");
+		btnResumen.setIcon(new ImageIcon(DlgApartado.class.getResource("/img/btn_resumen.png")));
 		btnResumen.addActionListener(this);
-		btnResumen.setBounds(325, 102, 115, 23);
+		btnResumen.setBounds(300, 102, 146, 25);
 		getContentPane().add(btnResumen);
 
 		btnBorrar = new JButton("Borrar");
-		btnBorrar.setIcon(new ImageIcon(DlgApartado.class.getResource("/img/borrar.png")));
+		btnBorrar.setIcon(new ImageIcon(DlgApartado.class.getResource("/img/btn_borrar.png")));
 		btnBorrar.addActionListener(this);
-		btnBorrar.setBounds(325, 132, 115, 23);
+		btnBorrar.setBounds(300, 132, 146, 25);
 		getContentPane().add(btnBorrar);
 
 		scrollPane = new JScrollPane();

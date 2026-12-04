@@ -85,29 +85,33 @@ public class DlgCredito extends JDialog implements ActionListener {
 		getContentPane().add(cboCuotas);
 
 		btnRegistrar = new JButton("Registrar");
+		btnRegistrar.setIcon(new ImageIcon(DlgCredito.class.getResource("/img/btn_registrar.png")));
 		btnRegistrar.addActionListener(this);
-		btnRegistrar.setBounds(325, 12, 115, 23);
+		btnRegistrar.setBounds(300, 12, 146, 25);
 		getContentPane().add(btnRegistrar);
 
 		btnCronograma = new JButton("Cronograma");
+		btnCronograma.setIcon(new ImageIcon(DlgCredito.class.getResource("/img/btn_cronograma.png")));
 		btnCronograma.addActionListener(this);
-		btnCronograma.setBounds(325, 42, 115, 23);
+		btnCronograma.setBounds(300, 42, 146, 25);
 		getContentPane().add(btnCronograma);
 
 		btnPagarCuota = new JButton("Pagar cuota");
+		btnPagarCuota.setIcon(new ImageIcon(DlgCredito.class.getResource("/img/btn_pagarcuota.png")));
 		btnPagarCuota.addActionListener(this);
-		btnPagarCuota.setBounds(325, 72, 115, 23);
+		btnPagarCuota.setBounds(300, 72, 146, 25);
 		getContentPane().add(btnPagarCuota);
 
 		btnResumen = new JButton("Resumen");
+		btnResumen.setIcon(new ImageIcon(DlgCredito.class.getResource("/img/btn_resumen.png")));
 		btnResumen.addActionListener(this);
-		btnResumen.setBounds(325, 102, 115, 23);
+		btnResumen.setBounds(300, 102, 146, 25);
 		getContentPane().add(btnResumen);
 
 		btnBorrar = new JButton("Borrar");
-		btnBorrar.setIcon(new ImageIcon(DlgCredito.class.getResource("/img/borrar.png")));
+		btnBorrar.setIcon(new ImageIcon(DlgCredito.class.getResource("/img/btn_borrar.png")));
 		btnBorrar.addActionListener(this);
-		btnBorrar.setBounds(325, 132, 115, 23);
+		btnBorrar.setBounds(300, 132, 146, 25);
 		getContentPane().add(btnBorrar);
 
 		scrollPane = new JScrollPane();
