@@ -1,0 +1,163 @@
+package dulcedescanso;
+
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+
+// Grupo 7 · Garantía  (menú Servicios › Garantía)
+// La ventana ya está armada: NO se toca la GUI. Solo se programa dentro de los botones.
+public class DlgGarantia extends JDialog implements ActionListener {
+
+	private static final long serialVersionUID = 1L;
+	private JLabel lblModelo;
+	private JComboBox<String> cboModelo;
+	private JLabel lblAnosUso;
+	private JTextField txtAnosUso;
+	private JLabel lblFalla;
+	private JComboBox<String> cboFalla;
+	private JButton btnEvaluar;
+	private JButton btnCobrar;
+	private JButton btnTabla;
+	private JButton btnResumen;
+	private JButton btnBorrar;
+	private JScrollPane scrollPane;
+	private JTextArea textArea;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		try {
+			DlgGarantia dialog = new DlgGarantia();
+			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+			dialog.setVisible(true);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * Create the dialog.
+	 */
+	public DlgGarantia() {
+		setModal(true);
+		setResizable(false);
+		setIconImage(Toolkit.getDefaultToolkit().getImage(DlgGarantia.class.getResource("/img/garantia.png")));
+		setTitle("Garantía");
+		setBounds(100, 100, 466, 480);
+		getContentPane().setLayout(null);
+
+		lblModelo = new JLabel("Modelo");
+		lblModelo.setBounds(10, 12, 110, 23);
+		getContentPane().add(lblModelo);
+
+		cboModelo = new JComboBox<String>();
+		cboModelo.setModel(new DefaultComboBoxModel<String>(new String[] {"Suavestar", "Springwall", "Paraiso", "Drimer", "Cisne"}));
+		cboModelo.setBounds(125, 12, 160, 23);
+		getContentPane().add(cboModelo);
+
+		lblAnosUso = new JLabel("Años de uso");
+		lblAnosUso.setBounds(10, 44, 110, 23);
+		getContentPane().add(lblAnosUso);
+
+		txtAnosUso = new JTextField();
+		txtAnosUso.setBounds(125, 44, 160, 23);
+		getContentPane().add(txtAnosUso);
+		txtAnosUso.setColumns(10);
+
+		lblFalla = new JLabel("Falla");
+		lblFalla.setBounds(10, 76, 110, 23);
+		getContentPane().add(lblFalla);
+
+		cboFalla = new JComboBox<String>();
+		cboFalla.setModel(new DefaultComboBoxModel<String>(new String[] {"Resorte roto", "Tela rota", "Hundimiento"}));
+		cboFalla.setBounds(125, 76, 160, 23);
+		getContentPane().add(cboFalla);
+
+		btnEvaluar = new JButton("Evaluar");
+		btnEvaluar.addActionListener(this);
+		btnEvaluar.setBounds(325, 12, 115, 23);
+		getContentPane().add(btnEvaluar);
+
+		btnCobrar = new JButton("Cobrar");
+		btnCobrar.addActionListener(this);
+		btnCobrar.setBounds(325, 42, 115, 23);
+		getContentPane().add(btnCobrar);
+
+		btnTabla = new JButton("Tabla");
+		btnTabla.addActionListener(this);
+		btnTabla.setBounds(325, 72, 115, 23);
+		getContentPane().add(btnTabla);
+
+		btnResumen = new JButton("Resumen");
+		btnResumen.addActionListener(this);
+		btnResumen.setBounds(325, 102, 115, 23);
+		getContentPane().add(btnResumen);
+
+		btnBorrar = new JButton("Borrar");
+		btnBorrar.setIcon(new ImageIcon(DlgGarantia.class.getResource("/img/borrar.png")));
+		btnBorrar.addActionListener(this);
+		btnBorrar.setBounds(325, 132, 115, 23);
+		getContentPane().add(btnBorrar);
+
+		scrollPane = new JScrollPane();
+		scrollPane.setBounds(10, 170, 430, 260);
+		getContentPane().add(scrollPane);
+
+		textArea = new JTextArea();
+		textArea.setFont(new Font("Monospaced", Font.PLAIN, 13));
+		scrollPane.setViewportView(textArea);
+	}
+
+	public void actionPerformed(ActionEvent e) {
+		if (e.getSource() == btnEvaluar) {
+			actionPerformedBtnEvaluar(e);
+		}
+		if (e.getSource() == btnCobrar) {
+			actionPerformedBtnCobrar(e);
+		}
+		if (e.getSource() == btnTabla) {
+			actionPerformedBtnTabla(e);
+		}
+		if (e.getSource() == btnResumen) {
+			actionPerformedBtnResumen(e);
+		}
+		if (e.getSource() == btnBorrar) {
+			actionPerformedBtnBorrar(e);
+		}
+	}
+
+	protected void actionPerformedBtnEvaluar(ActionEvent e) {
+		// Tarea 1: Evaluar — lo programa el grupo
+	}
+
+	protected void actionPerformedBtnCobrar(ActionEvent e) {
+		// Tarea 2: Cobrar — lo programa el grupo
+	}
+
+	protected void actionPerformedBtnTabla(ActionEvent e) {
+		// Tarea 3: Tabla — lo programa el grupo
+	}
+
+	protected void actionPerformedBtnResumen(ActionEvent e) {
+		// Tarea 4: Resumen — lo programa el grupo
+	}
+
+	protected void actionPerformedBtnBorrar(ActionEvent e) {
+		cboModelo.setSelectedIndex(0);
+		txtAnosUso.setText("");
+		cboFalla.setSelectedIndex(0);
+		textArea.setText("");
+		cboModelo.requestFocus();
+	}
+}

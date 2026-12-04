@@ -1,0 +1,41 @@
+# Invita como colaborador (push) a quien comente /unirme en un issue.
+# Usa el secreto INVITE_TOKEN de la organización (token classic del docente con permiso "repo").
+name: Unirme al repo
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  invitar:
+    if: ${{ !github.event.issue.pull_request && startsWith(github.event.comment.body, '/unirme') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar invitación
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.INVITE_TOKEN }}
+          script: |
+            const user = context.payload.comment.user.login;
+            const { owner, repo } = context.repo;
+            const r = await github.rest.repos.addCollaborator({ owner, repo, username: user, permission: 'push' });
+            core.setOutput('estado', r.status === 201 ? 'invitado' : 'ya');
+        id: inv
+      - name: Responder en el issue
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const user = context.payload.comment.user.login;
+            const { owner, repo } = context.repo;
+            const ok = '${{ steps.inv.outcome }}' === 'success';
+            const ya = '${{ steps.inv.outputs.estado }}' === 'ya';
+            const body = !ok
+              ? `@${user} no pude invitarte. Avisa al docente.`
+              : ya
+                ? `@${user} ya eres colaborador. Crea tu rama desde develop.`
+                : `@${user} ¡listo! Acepta la invitación aquí: https://github.com/${owner}/${repo}/invitations`;
+            await github.rest.issues.createComment({ owner, repo, issue_number: context.issue.number, body });

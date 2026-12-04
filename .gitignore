@@ -1,0 +1,17 @@
+# Eclipse: compilados
+/bin/
+*.class
+.metadata/
+
+# Sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# Temporales
+*.tmp
+*.bak
+*~
