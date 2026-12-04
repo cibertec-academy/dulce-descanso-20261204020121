@@ -85,29 +85,33 @@ public class DlgDelivery extends JDialog implements ActionListener {
 		getContentPane().add(cboZona);
 
 		btnPedir = new JButton("Pedir");
+		btnPedir.setIcon(new ImageIcon(DlgDelivery.class.getResource("/img/btn_pedir.png")));
 		btnPedir.addActionListener(this);
-		btnPedir.setBounds(325, 12, 115, 23);
+		btnPedir.setBounds(300, 12, 146, 25);
 		getContentPane().add(btnPedir);
 
 		btnProgramar = new JButton("Programar");
+		btnProgramar.setIcon(new ImageIcon(DlgDelivery.class.getResource("/img/btn_programar.png")));
 		btnProgramar.addActionListener(this);
-		btnProgramar.setBounds(325, 42, 115, 23);
+		btnProgramar.setBounds(300, 42, 146, 25);
 		getContentPane().add(btnProgramar);
 
 		btnTabla = new JButton("Tabla");
+		btnTabla.setIcon(new ImageIcon(DlgDelivery.class.getResource("/img/btn_tabla.png")));
 		btnTabla.addActionListener(this);
-		btnTabla.setBounds(325, 72, 115, 23);
+		btnTabla.setBounds(300, 72, 146, 25);
 		getContentPane().add(btnTabla);
 
 		btnResumen = new JButton("Resumen");
+		btnResumen.setIcon(new ImageIcon(DlgDelivery.class.getResource("/img/btn_resumen.png")));
 		btnResumen.addActionListener(this);
-		btnResumen.setBounds(325, 102, 115, 23);
+		btnResumen.setBounds(300, 102, 146, 25);
 		getContentPane().add(btnResumen);
 
 		btnBorrar = new JButton("Borrar");
-		btnBorrar.setIcon(new ImageIcon(DlgDelivery.class.getResource("/img/borrar.png")));
+		btnBorrar.setIcon(new ImageIcon(DlgDelivery.class.getResource("/img/btn_borrar.png")));
 		btnBorrar.addActionListener(this);
-		btnBorrar.setBounds(325, 132, 115, 23);
+		btnBorrar.setBounds(300, 132, 146, 25);
 		getContentPane().add(btnBorrar);
 
 		scrollPane = new JScrollPane();

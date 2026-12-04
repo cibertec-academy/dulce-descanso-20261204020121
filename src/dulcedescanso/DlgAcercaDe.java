@@ -4,6 +4,7 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
@@ -65,8 +66,9 @@ public class DlgAcercaDe extends JDialog implements ActionListener {
 		getContentPane().add(lblGrupos);
 
 		btnCerrar = new JButton("Cerrar");
+		btnCerrar.setIcon(new ImageIcon(DlgAcercaDe.class.getResource("/img/btn_cerrar.png")));
 		btnCerrar.addActionListener(this);
-		btnCerrar.setBounds(147, 160, 90, 25);
+		btnCerrar.setBounds(132, 160, 120, 25);
 		getContentPane().add(btnCerrar);
 	}
 

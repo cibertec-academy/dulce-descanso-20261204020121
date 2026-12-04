@@ -85,29 +85,33 @@ public class DlgModificar extends JDialog implements ActionListener {
 		txtGarantia.setColumns(10);
 
 		btnMostrar = new JButton("Mostrar");
+		btnMostrar.setIcon(new ImageIcon(DlgModificar.class.getResource("/img/btn_mostrar.png")));
 		btnMostrar.addActionListener(this);
-		btnMostrar.setBounds(325, 12, 115, 23);
+		btnMostrar.setBounds(300, 12, 146, 25);
 		getContentPane().add(btnMostrar);
 
 		btnGrabar = new JButton("Grabar");
+		btnGrabar.setIcon(new ImageIcon(DlgModificar.class.getResource("/img/btn_grabar.png")));
 		btnGrabar.addActionListener(this);
-		btnGrabar.setBounds(325, 42, 115, 23);
+		btnGrabar.setBounds(300, 42, 146, 25);
 		getContentPane().add(btnGrabar);
 
 		btnReajustar = new JButton("Reajustar");
+		btnReajustar.setIcon(new ImageIcon(DlgModificar.class.getResource("/img/btn_reajustar.png")));
 		btnReajustar.addActionListener(this);
-		btnReajustar.setBounds(325, 72, 115, 23);
+		btnReajustar.setBounds(300, 72, 146, 25);
 		getContentPane().add(btnReajustar);
 
 		btnListado = new JButton("Listado");
+		btnListado.setIcon(new ImageIcon(DlgModificar.class.getResource("/img/btn_listado.png")));
 		btnListado.addActionListener(this);
-		btnListado.setBounds(325, 102, 115, 23);
+		btnListado.setBounds(300, 102, 146, 25);
 		getContentPane().add(btnListado);
 
 		btnBorrar = new JButton("Borrar");
-		btnBorrar.setIcon(new ImageIcon(DlgModificar.class.getResource("/img/borrar.png")));
+		btnBorrar.setIcon(new ImageIcon(DlgModificar.class.getResource("/img/btn_borrar.png")));
 		btnBorrar.addActionListener(this);
-		btnBorrar.setBounds(325, 132, 115, 23);
+		btnBorrar.setBounds(300, 132, 146, 25);
 		getContentPane().add(btnBorrar);
 
 		scrollPane = new JScrollPane();

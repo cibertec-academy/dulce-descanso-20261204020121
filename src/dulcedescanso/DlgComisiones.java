@@ -74,29 +74,33 @@ public class DlgComisiones extends JDialog implements ActionListener {
 		txtVentasMes.setColumns(10);
 
 		btnCalcular = new JButton("Calcular");
+		btnCalcular.setIcon(new ImageIcon(DlgComisiones.class.getResource("/img/btn_calcular.png")));
 		btnCalcular.addActionListener(this);
-		btnCalcular.setBounds(325, 12, 115, 23);
+		btnCalcular.setBounds(300, 12, 146, 25);
 		getContentPane().add(btnCalcular);
 
 		btnPagar = new JButton("Pagar");
+		btnPagar.setIcon(new ImageIcon(DlgComisiones.class.getResource("/img/btn_pagar.png")));
 		btnPagar.addActionListener(this);
-		btnPagar.setBounds(325, 42, 115, 23);
+		btnPagar.setBounds(300, 42, 146, 25);
 		getContentPane().add(btnPagar);
 
 		btnTabla = new JButton("Tabla");
+		btnTabla.setIcon(new ImageIcon(DlgComisiones.class.getResource("/img/btn_tabla.png")));
 		btnTabla.addActionListener(this);
-		btnTabla.setBounds(325, 72, 115, 23);
+		btnTabla.setBounds(300, 72, 146, 25);
 		getContentPane().add(btnTabla);
 
 		btnResumen = new JButton("Resumen");
+		btnResumen.setIcon(new ImageIcon(DlgComisiones.class.getResource("/img/btn_resumen.png")));
 		btnResumen.addActionListener(this);
-		btnResumen.setBounds(325, 102, 115, 23);
+		btnResumen.setBounds(300, 102, 146, 25);
 		getContentPane().add(btnResumen);
 
 		btnBorrar = new JButton("Borrar");
-		btnBorrar.setIcon(new ImageIcon(DlgComisiones.class.getResource("/img/borrar.png")));
+		btnBorrar.setIcon(new ImageIcon(DlgComisiones.class.getResource("/img/btn_borrar.png")));
 		btnBorrar.addActionListener(this);
-		btnBorrar.setBounds(325, 132, 115, 23);
+		btnBorrar.setBounds(300, 132, 146, 25);
 		getContentPane().add(btnBorrar);
 
 		scrollPane = new JScrollPane();
