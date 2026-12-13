@@ -148,8 +148,50 @@ public class DlgGarantia extends JDialog implements ActionListener {
 	}
 
 	protected void actionPerformedBtnEvaluar(ActionEvent e) {
-		// Tarea 1: Evaluar — lo programa el grupo
+		int modelo, anios, falla, garantia, fuera, r;
+		double costoBase, costo;
+
+		modelo = cboModelo.getSelectedIndex();
+		falla = cboFalla.getSelectedIndex();
+		try {
+			anios = Integer.parseInt(txtAnosUso.getText().trim());
+		} catch (NumberFormatException e1) {
+			JOptionPane.showMessageDialog(this, "Escribe los años como número entero.",
+					"Dulce Descanso", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+		if (anios < 0) {
+			JOptionPane.showMessageDialog(this, "Los años deben ser 0 o más.",
+					"Dulce Descanso", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+
+		garantia = obtenerGarantia(modelo);
+		costoBase = obtenerCostoBase(falla);
+		fuera = obtenerAniosFuera(anios, garantia);
+		costo = calcularCosto(fuera, costoBase);
+
+		r = JOptionPane.showConfirmDialog(this,
+				"¿Registrar la reparación por S/ " + soles(costo) + "?",
+				"Confirmar", JOptionPane.YES_NO_OPTION);
+		if (r == JOptionPane.YES_OPTION) {
+			cantidadReparaciones++;
+			importeTotalReparaciones += costo;
+			importeUltimaReparacion = costo;
+			mostrarReparacion(garantia, anios, fuera, costo);
+		}
 	}
+
+	void mostrarReparacion(int garantia, int anios, int fuera, double costo) {
+		textArea.setText("REPARACIÓN N° " + cantidadReparaciones + "\n");
+		textArea.append("Modelo   : " + cboModelo.getSelectedItem() + "\n");
+		textArea.append("Garantía : " + garantia + " años\n");
+		textArea.append("Uso      : " + anios + " años\n");
+		textArea.append("Fuera    : " + fuera + " años\n");
+		textArea.append("Falla    : " + cboFalla.getSelectedItem() + "\n");
+		textArea.append("Costo    : S/ " + soles(costo));
+	} 
+	
 
 	protected void actionPerformedBtnCobrar(ActionEvent e) {
 		// Tarea 2: Cobrar — lo programa el grupo
