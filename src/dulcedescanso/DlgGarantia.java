@@ -204,17 +204,24 @@ public class DlgGarantia extends JDialog implements ActionListener {
 		mostrarTabla(modelo, falla);		
 	}
 
-	protected void actionPerformedBtnResumen(ActionEvent e) {
-		// Tarea 4: Resumen — lo programa el grupo
-	}
+	// =========================================================
+		// Tarea 4 · Resumen
+		// =========================================================
+		protected void actionPerformedBtnResumen(ActionEvent e) {
+			if (cantidadReparaciones == 0) {
+				JOptionPane.showMessageDialog(this, "Primero evalúa una reparación.",
+						"Dulce Descanso", JOptionPane.WARNING_MESSAGE);
+				return;
+			}
+			mostrarResumen();
+		}
 
-	protected void actionPerformedBtnBorrar(ActionEvent e) {
-		cboModelo.setSelectedIndex(0);
-		txtAnosUso.setText("");
-		cboFalla.setSelectedIndex(0);
-		textArea.setText("");
-		cboModelo.requestFocus();
-	}
+		void mostrarResumen() {
+			textArea.setText("RESUMEN DE REPARACIONES\n");
+			textArea.append("Cantidad de reparaciones : " + cantidadReparaciones + "\n");
+			textArea.append("Importe total            : S/ " + soles(importeTotalReparaciones) + "\n");
+			textArea.append("Última reparación        : S/ " + soles(importeUltimaReparacion));
+		}
 
 	// =========================================================
 	// INTEGRANTE 1 (LÍDER): Métodos base compartidos
