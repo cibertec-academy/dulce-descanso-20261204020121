@@ -157,6 +157,9 @@ public class DlgGarantia extends JDialog implements ActionListener {
 
 	protected void actionPerformedBtnTabla(ActionEvent e) {
 		// Tarea 3: Tabla — lo programa el grupo
+		int modelo = cboModelo.getSelectedIndex();
+		int falla = cboFalla.getSelectedIndex();
+		mostrarTabla(modelo, falla);		
 	}
 
 	protected void actionPerformedBtnResumen(ActionEvent e) {
@@ -245,7 +248,31 @@ public class DlgGarantia extends JDialog implements ActionListener {
 	// =========================================================
 	// INTEGRANTE 4: Métodos auxiliares de Tabla
 	// =========================================================
+	void mostrarTabla(int modelo, int falla) {
+		int garantia = obtenerGarantia(modelo);
+		double costoBase = obtenerCostoBase(falla);
+		textArea.setText("");
+		textArea.append("Modelo   : " + cboModelo.getSelectedItem() + "\n");
+		textArea.append("Falla    : " + cboFalla.getSelectedItem() + "\n");
+		textArea.append("Garantía : " + garantia + " años\n\n");
+		textArea.append("Años\tEstado\t\tCosto S/\n");
+		textArea.append("----\t------\t\t--------\n");
+		for (int anios = 1; anios <= garantia + 5; anios++) {
+			int fuera = obtenerAniosFuera(anios, garantia);
+			double costo = calcularCosto(fuera, costoBase);
+			textArea.append(anios + "\t" + obtenerEstado(fuera) + "\t" + soles(costo) + "\n");
+		}
+	}
 
+	String obtenerEstado(int fuera) {
+		String estado;
+		if (fuera == 0) {
+			estado = "En garantía";
+		} else {
+			estado = "Fuera     ";
+		}
+		return estado;
+	}
 	// =========================================================
 	// INTEGRANTE 5: Métodos auxiliares de Resumen
 	// =========================================================
