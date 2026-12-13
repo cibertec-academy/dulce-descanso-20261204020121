@@ -10,6 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
@@ -123,6 +124,11 @@ public class DlgGarantia extends JDialog implements ActionListener {
 		scrollPane.setViewportView(textArea);
 	}
 
+	// Variables globales del grupo 7 (Garantía): empiezan en 0
+	int cantidadReparaciones = 0;
+	double importeTotalReparaciones = 0;
+	double importeUltimaReparacion = 0;
+
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == btnEvaluar) {
 			actionPerformedBtnEvaluar(e);
@@ -164,4 +170,83 @@ public class DlgGarantia extends JDialog implements ActionListener {
 		textArea.setText("");
 		cboModelo.requestFocus();
 	}
+
+	// =========================================================
+	// INTEGRANTE 1 (LÍDER): Métodos base compartidos
+	// =========================================================
+	int obtenerGarantia(int modelo) {
+		int garantia;
+		if (modelo == 0) {
+			garantia = DulceDescanso.garantiaColchon0;
+		} else if (modelo == 1) {
+			garantia = DulceDescanso.garantiaColchon1;
+		} else if (modelo == 2) {
+			garantia = DulceDescanso.garantiaColchon2;
+		} else if (modelo == 3) {
+			garantia = DulceDescanso.garantiaColchon3;
+		} else {
+			garantia = DulceDescanso.garantiaColchon4;
+		}
+		return garantia;
+	}
+
+	double obtenerCostoBase(int falla) {
+		double costoBase = 0;
+		switch (falla) {
+			case 0:
+				costoBase = 150.0; // Resorte roto
+				break;
+			case 1:
+				costoBase = 80.0;  // Tela rota
+				break;
+			case 2:
+				costoBase = 200.0; // Hundimiento
+				break;
+		}
+		return costoBase;
+	}
+
+	int obtenerAniosFuera(int anios, int garantia) {
+		int fuera;
+		if (anios <= garantia) {
+			fuera = 0;
+		} else {
+			fuera = anios - garantia;
+		}
+		return fuera;
+	}
+
+	double calcularCosto(int fuera, double costoBase) {
+		double costo = 0;
+		if (fuera > 0) {
+			costo = costoBase;
+			int i = 1;
+			while (i <= fuera) {
+				costo *= 1.1;
+				i++;
+			}
+			costo = Math.round(costo * 100) / 100.0;
+		}
+		return costo;
+	}
+
+	String soles(double monto) {
+		return String.format(java.util.Locale.ROOT, "%.2f", monto);
+	}
+
+	// =========================================================
+	// INTEGRANTE 2: Métodos auxiliares de Evaluar
+	// =========================================================
+
+	// =========================================================
+	// INTEGRANTE 3: Métodos auxiliares de Cobrar
+	// =========================================================
+
+	// =========================================================
+	// INTEGRANTE 4: Métodos auxiliares de Tabla
+	// =========================================================
+
+	// =========================================================
+	// INTEGRANTE 5: Métodos auxiliares de Resumen
+	// =========================================================
 }
