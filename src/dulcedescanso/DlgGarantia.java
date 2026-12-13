@@ -191,7 +191,6 @@ public class DlgGarantia extends JDialog implements ActionListener {
 		textArea.append("Falla    : " + cboFalla.getSelectedItem() + "\n");
 		textArea.append("Costo    : S/ " + soles(costo));
 	} 
-	
 
 	protected void actionPerformedBtnCobrar(ActionEvent e) {
 		// Tarea 2: Cobrar — lo programa el grupo
@@ -205,23 +204,34 @@ public class DlgGarantia extends JDialog implements ActionListener {
 	}
 
 	// =========================================================
-		// Tarea 4 · Resumen
-		// =========================================================
-		protected void actionPerformedBtnResumen(ActionEvent e) {
-			if (cantidadReparaciones == 0) {
-				JOptionPane.showMessageDialog(this, "Primero evalúa una reparación.",
-						"Dulce Descanso", JOptionPane.WARNING_MESSAGE);
-				return;
-			}
-			mostrarResumen();
+	// Tarea 4 · Resumen
+	// =========================================================
+	protected void actionPerformedBtnResumen(ActionEvent e) {
+		if (cantidadReparaciones == 0) {
+			JOptionPane.showMessageDialog(this, "Primero evalúa una reparación.",
+					"Dulce Descanso", JOptionPane.WARNING_MESSAGE);
+			return;
 		}
+		mostrarResumen();
+	}
 
-		void mostrarResumen() {
-			textArea.setText("RESUMEN DE REPARACIONES\n");
-			textArea.append("Cantidad de reparaciones : " + cantidadReparaciones + "\n");
-			textArea.append("Importe total            : S/ " + soles(importeTotalReparaciones) + "\n");
-			textArea.append("Última reparación        : S/ " + soles(importeUltimaReparacion));
-		}
+	void mostrarResumen() {
+		textArea.setText("RESUMEN DE REPARACIONES\n");
+		textArea.append("Cantidad de reparaciones : " + cantidadReparaciones + "\n");
+		textArea.append("Importe total            : S/ " + soles(importeTotalReparaciones) + "\n");
+		textArea.append("Última reparación        : S/ " + soles(importeUltimaReparacion));
+	}
+
+	// =========================================================
+	// Botón Borrar
+	// =========================================================
+	protected void actionPerformedBtnBorrar(ActionEvent e) {
+		cboModelo.setSelectedIndex(0);
+		txtAnosUso.setText("");
+		cboFalla.setSelectedIndex(0);
+		textArea.setText("");
+		cboModelo.requestFocus();
+	}
 
 	// =========================================================
 	// INTEGRANTE 1 (LÍDER): Métodos base compartidos
@@ -287,14 +297,6 @@ public class DlgGarantia extends JDialog implements ActionListener {
 	}
 
 	// =========================================================
-	// INTEGRANTE 2: Métodos auxiliares de Evaluar
-	// =========================================================
-
-	// =========================================================
-	// INTEGRANTE 3: Métodos auxiliares de Cobrar
-	// =========================================================
-
-	// =========================================================
 	// INTEGRANTE 4: Métodos auxiliares de Tabla
 	// =========================================================
 	void mostrarTabla(int modelo, int falla) {
@@ -322,7 +324,4 @@ public class DlgGarantia extends JDialog implements ActionListener {
 		}
 		return estado;
 	}
-	// =========================================================
-	// INTEGRANTE 5: Métodos auxiliares de Resumen
-	// =========================================================
 }
