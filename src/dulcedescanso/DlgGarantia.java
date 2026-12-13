@@ -302,26 +302,22 @@ public class DlgGarantia extends JDialog implements ActionListener {
 	void mostrarTabla(int modelo, int falla) {
 		int garantia = obtenerGarantia(modelo);
 		double costoBase = obtenerCostoBase(falla);
-		textArea.setText("");
+
+		textArea.setText("COSTO SEGÚN LOS AÑOS DE USO\n");
 		textArea.append("Modelo   : " + cboModelo.getSelectedItem() + "\n");
-		textArea.append("Falla    : " + cboFalla.getSelectedItem() + "\n");
-		textArea.append("Garantía : " + garantia + " años\n\n");
-		textArea.append("Años\tEstado\t\tCosto S/\n");
-		textArea.append("----\t------\t\t--------\n");
-		for (int anios = 1; anios <= garantia + 5; anios++) {
+		textArea.append("Garantía : " + garantia + " años\n");
+		textArea.append("Falla    : " + cboFalla.getSelectedItem() + "\n\n");
+		textArea.append("Año  Costo\n");
+
+		for (int anios = 1; anios <= 15; anios++) {
 			int fuera = obtenerAniosFuera(anios, garantia);
 			double costo = calcularCosto(fuera, costoBase);
-			textArea.append(anios + "\t" + obtenerEstado(fuera) + "\t" + soles(costo) + "\n");
-		}
-	}
 
-	String obtenerEstado(int fuera) {
-		String estado;
-		if (fuera == 0) {
-			estado = "En garantía";
-		} else {
-			estado = "Fuera     ";
+			if (costo == 0) {
+				textArea.append(String.format("%3d  gratis\n", anios));
+			} else {
+				textArea.append(String.format("%3d  S/ %s\n", anios, soles(costo)));
+			}
 		}
-		return estado;
 	}
 }
