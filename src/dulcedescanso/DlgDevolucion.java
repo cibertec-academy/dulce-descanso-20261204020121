@@ -165,7 +165,7 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 	}
 
 	protected void actionPerformedBtnResumen(ActionEvent e) {
-		// Tarea 4: Resumen — lo programa el grupo
+		// Tarea 4: Resumen — lo programa el grupo   HOLAAAAAAAAAAAAAAAAAAAA
 	}
 
 	protected void actionPerformedBtnBorrar(ActionEvent e) {
