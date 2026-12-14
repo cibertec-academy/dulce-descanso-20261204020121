@@ -10,6 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
@@ -141,8 +142,76 @@ public class DlgApartado extends JDialog implements ActionListener {
 		}
 	}
 
-	protected void actionPerformedBtnApartar(ActionEvent e) {
-		// Tarea 1: Apartar — lo programa el grupo
+	// Variables globales
+		int cantidadApartados;
+		double saldoUltimoApartado, abonoUltimoApartado;
+
+		protected void actionPerformedBtnApartar(ActionEvent e) {
+			
+		// Declaracion de variables 
+		int modelo;
+		double precio,adelanto,adelantoMinimo ,saldo, abonoSemanal;
+			
+		// Ingreso de datos
+		modelo = cboModelo.getSelectedIndex();
+		abonoSemanal = Double.parseDouble(txtAbonoSemanal.getText());
+		adelanto = Double.parseDouble(txtAdelanto.getText());
+		// Precio segun modelo
+		if (modelo == 0) {
+			precio  = DulceDescanso.precioColchon0;
+		}else if (modelo == 1) {
+			precio = DulceDescanso.precioColchon1;
+		}else if (modelo == 2) {
+			precio = DulceDescanso.precioColchon2;
+		}else if (modelo == 3) {
+			precio = DulceDescanso.precioColchon3;
+		} else {
+			precio = DulceDescanso.precioColchon4;
+		}
+		// Adelanto minimo 20%
+		adelantoMinimo = precio *0.20;
+		if(adelanto < adelantoMinimo ) {
+			JOptionPane.showMessageDialog(
+					this,
+					"EL ADELANTO MINIMO ES S/" + adelantoMinimo + "\n",
+					"DULCE DESCANSO",
+					JOptionPane.ERROR_MESSAGE);
+			return ;
+		}
+		// Abono semanal mayor a 0
+		if ( abonoSemanal <= 0 ) {
+			JOptionPane.showMessageDialog(
+					this,
+					"EL ABONO DEBE SER MAYOR QUE 0",
+					"DULCE DESCANSO",
+					JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+		// Ventana de confirmacion 
+		int opcion = JOptionPane.showConfirmDialog(
+				this,
+				"Apartar un "+ cboModelo.getSelectedItem()+ " con S/ " + adelanto + "?",
+				"CONFIRMAR",
+				JOptionPane.YES_NO_OPTION);
+		if (opcion != JOptionPane.YES_OPTION) {
+			return;
+		}
+			
+		//Calculo de saldo 
+		saldo = precio - adelanto;
+			
+		// Cálculo y actualización acumulada de las 3 variables globales
+		cantidadApartados++;
+		saldoUltimoApartado += saldo;
+		abonoUltimoApartado += abonoSemanal;
+			
+		//Mostrar resultados
+		textArea.setText("APARTADO N° " + cantidadApartados + "\n");
+		textArea.append("Modelo : " + cboModelo.getSelectedItem() + "\n");
+		textArea.append("Importe precio : " + precio + "\n");
+		textArea.append("Importe adelanto : " + adelanto + "\n");
+		textArea.append("Importe saldo : " + saldo + "\n");
+		textArea.append("Abono : " + abonoSemanal + " por semana");		
 	}
 
 	protected void actionPerformedBtnAbonar(ActionEvent e) {
