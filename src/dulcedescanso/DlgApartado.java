@@ -211,7 +211,8 @@ public class DlgApartado extends JDialog implements ActionListener {
 		textArea.append("Importe precio : " + precio + "\n");
 		textArea.append("Importe adelanto : " + adelanto + "\n");
 		textArea.append("Importe saldo : " + saldo + "\n");
-		textArea.append("Abono : " + abonoSemanal + " por semana");		
+		textArea.append("Abono : " + abonoSemanal + " por semana");
+
 	}
 
 	protected void actionPerformedBtnAbonar(ActionEvent e) {
