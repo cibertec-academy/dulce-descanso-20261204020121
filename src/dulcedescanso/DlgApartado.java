@@ -148,7 +148,7 @@ public class DlgApartado extends JDialog implements ActionListener {
 
 		protected void actionPerformedBtnApartar(ActionEvent e) {
 			
-		// Declaracion de variables 
+		// Declaracion de variable
 		int modelo;
 		double precio,adelanto,adelantoMinimo ,saldo, abonoSemanal;
 			
