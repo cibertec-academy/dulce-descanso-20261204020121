@@ -140,7 +140,7 @@ public class DlgReponer extends JDialog implements ActionListener {
 	
 
 	protected void actionPerformedBtnRevisar(ActionEvent e) {
-		// Tarea 1: Revisar — lo programa el grupo
+		// Tarea 1: Revisar — Irwin García
 		
 		//DECLARACION DE VARIABLES
 		int stock,contador=0;
@@ -168,6 +168,7 @@ public class DlgReponer extends JDialog implements ActionListener {
 		}
 	}
 	
+	//Método para Imprimir
 	void imprimir(int modelo, int stock, String accion, int contador) {
 		
 		if (modelo==0) {
@@ -189,6 +190,7 @@ public class DlgReponer extends JDialog implements ActionListener {
 		}
 	}
 	
+	//Método para saber si se pide o no
 	boolean obtenerAccion(int stock) {
 		
 		boolean pedido;
@@ -202,6 +204,7 @@ public class DlgReponer extends JDialog implements ActionListener {
 		return pedido;
 	}
 
+	//Método para obtener stock 
 	
 	int obtenerStock(int modelo) {
 		
