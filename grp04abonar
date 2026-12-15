@@ -1,0 +1,74 @@
+double saldoUltimoApartado = 379.00;
+double abonoUltimoApartado = 80.00;
+
+if (saldoUltimoApartado == 0) {
+System.out.println("No hay saldo pendiente.");
+} else {
+
+double abono = abonoUltimoApartado;
+
+if (abono > 0 && abono <= saldoUltimoApartado) {
+
+    double saldoAntes = saldoUltimoApartado;
+
+    saldoUltimoApartado = saldoUltimoApartado - abono;
+
+    System.out.println("Saldo antes: S/ " + saldoAntes);
+    System.out.println("Abono: S/ " + abono);
+    System.out.println("Saldo ahora: S/ " + saldoUltimoApartado);
+
+    if (saldoUltimoApartado == 0) {
+        System.out.println("¡Colchón pagado! Ya puede llevarlo.");
+    }
+
+} else {
+    System.out.println("El abono debe ser mayor a S/ 0.00 y menor o igual al saldo.");
+}
+}
+Saldo antes = S/ 379.00
+Abono = S/ 80.00
+
+Saldo ahora = 379.00 - 80.00
+Saldo ahora = S/ 299.00
+public class SaldoFinal {
+    public static void main(String[] args) {
+
+        double saldoInicial = 379.00;
+        double retiro = 80.00;
+        double saldoFinal;
+
+        saldoFinal = saldoInicial - retiro;
+
+        System.out.println("Saldo Inicial : S/ " + saldoInicial);
+        System.out.println("Retiro        : S/ " + retiro);
+        System.out.println("Saldo Final   : S/ " + saldoFinal);
+    }
+}
+SISTEMA DE CÁLCULO DE SALDO
+====================================================
+
+Iniciando programa...
+
+[1] Declarando variables...
+    saldoInicial
+    retiro
+    saldoFinal
+
+[2] Asignando valores...
+    saldoInicial = S/ 379.00
+    retiro = S/ 80.00
+
+[3] Realizando el cálculo...
+    saldoFinal = saldoInicial - retiro
+    saldoFinal = 379.00 - 80.00
+    saldoFinal = 299.00
+
+[4] Mostrando resultados...
+
+------------------------------------
+   SALDO INICIAL : S/ 379.00
+   RETIRO        : S/  80.00
+------------------------------------
+   SALDO FINAL   : S/ 299.00
+------------------------------------
+
