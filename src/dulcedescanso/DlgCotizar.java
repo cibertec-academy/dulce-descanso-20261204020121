@@ -221,7 +221,70 @@ public class DlgCotizar extends JDialog implements ActionListener {
     }
 
     protected void actionPerformedBtnSeparar(ActionEvent e) {
-        // Tarea 2: Separar — lo programa el grupo
+        // Tarea 2: Separar
+
+        // Declaración de variables
+        double total, deposito, saldo;
+        String modeloUltimo;
+
+        // Entrada: la separación parte de la última cotización
+        if (cotizaciones == 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Primero cotiza una compra.",
+                    "Cotizar", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        total = ultimaCotizacionTotal;
+        modeloUltimo = ultimaCotizacionModelo;
+
+        // Proceso: pedir el depósito hasta que alcance el mínimo del 30 %
+        deposito = pedirDeposito(total, total * 0.30);
+        if (deposito < 0) {
+            return;             // Cancelar: no separa nada
+        }
+
+        // Salida: registrar la separación y mostrarla
+        separaciones++;
+        totalSeparado += deposito;
+        saldo = total - deposito;
+        mostrarSeparacion(modeloUltimo, total, deposito, saldo);
+    }
+
+    double pedirDeposito(double total, double minimo) {
+        while (true) {
+            String texto = JOptionPane.showInputDialog(this,
+                    "¿Con cuánto separa?\nTotal: S/ " + soles(total),
+                    "Separar", JOptionPane.QUESTION_MESSAGE);
+            if (texto == null) {
+                return -1;      // Cancelar
+            }
+            try {
+                double pago = Double.parseDouble(texto.trim());
+                if (pago >= minimo) {
+                    return pago;    // el depósito alcanza
+                }
+                JOptionPane.showMessageDialog(this,
+                        "El depósito mínimo es el 30 %: S/ " + soles(minimo) + ".",
+                        "Separar", JOptionPane.WARNING_MESSAGE);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this,
+                        "Ingresa un monto numérico válido.",
+                        "Separar", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
+    String soles(double monto) {
+        return String.format(java.util.Locale.ROOT, "%.2f", monto);
+    }
+
+    void mostrarSeparacion(String modelo, double total, double deposito, double saldo) {
+        textArea.setText("SEPARACIÓN N° " + separaciones + "\n");
+        textArea.append("Modelo          : " + modelo + "\n");
+        textArea.append("Total a separar : S/ " + soles(total) + "\n");
+        textArea.append("Depósito mínimo : S/ " + soles(total * 0.30) + " (30 %)\n");
+        textArea.append("Depósito        : S/ " + soles(deposito) + "\n");
+        textArea.append("Saldo a pagar   : S/ " + soles(saldo));
     }
 
     protected void actionPerformedBtnTabla(ActionEvent e) {
@@ -376,4 +439,11 @@ public class DlgCotizar extends JDialog implements ActionListener {
     static int cotizaciones = 0;
     static double totalCotizado = 0;
     static double ultimaCotizacionTotal = 0;
+
+    // Variables globales de Separar (Grupo03)
+    static int separaciones = 0;
+    static double totalSeparado = 0;
+
+    // Modelo de la última cotización (lo llena el botón Cotizar)
+    static String ultimaCotizacionModelo = "";
 }
