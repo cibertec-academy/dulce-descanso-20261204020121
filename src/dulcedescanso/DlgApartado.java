@@ -206,12 +206,12 @@ public class DlgApartado extends JDialog implements ActionListener {
 		abonoUltimoApartado += abonoSemanal;
 			
 		//Mostrar resultados
-		textArea.setText("APARTADO N° " + cantidadApartados + "\n");
-		textArea.append("Modelo : " + cboModelo.getSelectedItem() + "\n");
-		textArea.append("Importe precio : " + precio + "\n");
+		textArea.setText("APARTADO N°:" + cantidadApartados + "\n");
+		textArea.append("Modelo           : " + cboModelo.getSelectedItem() + "\n");
+		textArea.append("Importe precio   : " + precio + "\n");
 		textArea.append("Importe adelanto : " + adelanto + "\n");
-		textArea.append("Importe saldo : " + saldo + "\n");
-		textArea.append("Abono : " + abonoSemanal + " por semana");
+		textArea.append("Importe saldo    : " + saldo + "\n");
+		textArea.append("Abono            : " + abonoSemanal + " por semana");
 
 	}
 
