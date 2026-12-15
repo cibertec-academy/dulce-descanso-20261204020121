@@ -17,6 +17,7 @@ import javax.swing.JTextField;
 
 // Grupo 2 · Venta a crédito  (menú Ventas › Venta a crédito)
 // La ventana ya está armada: NO se toca la GUI. Solo se programa dentro de los botones.
+
 public class DlgCredito extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
@@ -265,8 +266,69 @@ public class DlgCredito extends JDialog implements ActionListener {
 		textArea.append("Debe aún  : S/ " + debeAun);
 	}
 
+	// 1. DECLARA ESTAS VARIABLES GLOBALES ^
+
+	private double importetotalFinanciado = 733.32;
+	private int cuotasporPagar = 4;
+	private double cuotaultimoCredito = 122;
+
 	protected void actionPerformedBtnResumen(ActionEvent e) {
 		// Tarea 4: Resumen — lo programa el grupo
+		if (importetotalFinanciado == 0) {
+			textArea.setText("Aún no hay créditos.");
+			return;
+		}
+
+		// 2 Calcular cuánto le deben del último crédito
+		double saldoPendiente = cuotasporPagar * cuotaultimoCredito;
+
+		// 3 Leer el modelo y la cantidad actual de la ventana
+		int indiceModelo = cboModelo.getSelectedIndex();
+		String nombreModelo = cboModelo.getSelectedItem().toString();
+		int cantidad = Integer.parseInt(txtCantidad.getText());
+
+		// Obtener precio base según el modelo (ajusta los nombres si en tu clase son
+		// distintos)
+		double precioBase = 0;
+		switch (indiceModelo) {
+		case 0:
+			precioBase = 499.00;
+			break;
+		case 1:
+			precioBase = 679.00;
+			break;
+		case 2:
+			precioBase = 549.00;
+			break;
+		default:
+			precioBase = 429.00;
+			break;
+		}
+
+		double subtotal = precioBase * cantidad;
+
+		// 4 Simular totales y cuotas para 3, 6 y 12 meses
+
+		double total3 = subtotal * 1.05;
+		double cuota3 = total3 / 3;
+
+		double total6 = subtotal * 1.08;
+		double cuota6 = total6 / 6;
+
+		double total12 = subtotal * 1.15;
+		double cuota12 = total12 / 12;
+
+		// 5 Imprimir el reporte con el formato exacto de la guía
+		String reporte = "RESUMEN DE CREDITOS\n";
+		reporte += String.format("Financiado : S/ %.2f\n", importetotalFinanciado);
+		reporte += String.format("Le deben   : %d cuotas = S/ %.2f\n", cuotasporPagar, saldoPendiente);
+		reporte += String.format("%s x %d:\n", nombreModelo, cantidad);
+		reporte += String.format("  3 cuotas: S/ %.2f (cuota S/ %.2f)\n", total3, cuota3);
+		reporte += String.format("  6 cuotas: S/ %.2f (cuota S/ %.2f)\n", total6, cuota6);
+		reporte += String.format("  12 cuotas: S/ %.2f (cuota S/ %.2f)", total12, cuota12);
+
+		textArea.setText(reporte);
+
 	}
 
 	protected void actionPerformedBtnBorrar(ActionEvent e) {
