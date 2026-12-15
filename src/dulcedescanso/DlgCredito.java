@@ -148,7 +148,52 @@ public class DlgCredito extends JDialog implements ActionListener {
 	}
 
 	protected void actionPerformedBtnCronograma(ActionEvent e) {
-		// Tarea 2: Cronograma — lo programa el grupo
+
+		// Declaracion de variables
+		double deudaTotal, deudaActual;
+		double pago;
+
+		// Verificar si existen cuotas pendientes
+		if (cuotasPorPagar == 0) {
+
+			JOptionPane.showMessageDialog(this, "No hay cuotas por pagar.", "Cronograma",
+					JOptionPane.INFORMATION_MESSAGE);
+
+			return;
+		}
+
+		// Calcular deuda total
+		deudaTotal = cuotaUltimoCredito * cuotasPorPagar;
+
+		// Inicializar deuda actual
+		deudaActual = deudaTotal;
+
+		// Obtener importe de cada cuota
+		pago = cuotaUltimoCredito;
+
+		// Mostrar encabezado
+		textArea.setText("CRONOGRAMA DE PAGOS\n\n");
+
+		textArea.append("----------------------------------\n");
+
+		textArea.append("Cuota    Pago       Debe\n");
+
+		textArea.append("----------------------------------\n");
+
+		// Recorrer todas las cuotas
+		for (int i = 1; i <= cuotasPorPagar; i++) {
+
+			deudaActual = deudaActual - pago;
+
+			if (i == cuotasPorPagar) {
+				deudaActual = 0;
+			}
+
+			// Imprimir cada fila del cronograma
+			textArea.append(i + "       S/ " + pago + "       S/ " + deudaActual + "\n");
+
+		}
+
 	}
 
 	double importeTotalFinanciado;
