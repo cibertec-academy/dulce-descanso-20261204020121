@@ -10,6 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
@@ -62,7 +63,8 @@ public class DlgCredito extends JDialog implements ActionListener {
 		getContentPane().add(lblModelo);
 
 		cboModelo = new JComboBox<String>();
-		cboModelo.setModel(new DefaultComboBoxModel<String>(new String[] {"Suavestar", "Springwall", "Paraiso", "Drimer", "Cisne"}));
+		cboModelo.setModel(new DefaultComboBoxModel<String>(
+				new String[] { "Suavestar", "Springwall", "Paraiso", "Drimer", "Cisne" }));
 		cboModelo.setBounds(125, 12, 160, 23);
 		getContentPane().add(cboModelo);
 
@@ -80,7 +82,7 @@ public class DlgCredito extends JDialog implements ActionListener {
 		getContentPane().add(lblCuotas);
 
 		cboCuotas = new JComboBox<String>();
-		cboCuotas.setModel(new DefaultComboBoxModel<String>(new String[] {"3", "6", "12"}));
+		cboCuotas.setModel(new DefaultComboBoxModel<String>(new String[] { "3", "6", "12" }));
 		cboCuotas.setBounds(125, 76, 160, 23);
 		getContentPane().add(cboCuotas);
 
@@ -149,8 +151,73 @@ public class DlgCredito extends JDialog implements ActionListener {
 		// Tarea 2: Cronograma — lo programa el grupo
 	}
 
+	double importeTotalFinanciado;
+	double cuotaUltimoCredito;
+	int cuotasPorPagar;
+
 	protected void actionPerformedBtnPagarCuota(ActionEvent e) {
-		// Tarea 3: Pagar cuota — lo programa el grupo
+		// Declaración de variables
+
+		int cuotasPagar;
+		double importe, debeAun;
+
+		// Validar si hay cuotas por pagar
+
+		if (cuotasPorPagar == 0) {
+			JOptionPane.showMessageDialog(this, "No hay cuotas por pagar.", "Pagar cuota",
+					JOptionPane.INFORMATION_MESSAGE);
+		} else {
+
+			// Entrada de datos
+
+			cuotasPagar = pedirCuotasPagar();
+			if (cuotasPagar > 0) {
+
+				// Proceso de cálculo
+				cuotasPorPagar = cuotasPorPagar - cuotasPagar;
+				importe = calcularImportePago(cuotasPagar, cuotaUltimoCredito);
+				debeAun = calcularDeudaPendiente(cuotasPorPagar, cuotaUltimoCredito);
+
+				// Salida de resultados
+				mostrarPagoCuotas(cuotasPagar, importe, cuotasPorPagar, debeAun);
+			}
+		}
+	}
+
+	int pedirCuotasPagar() {
+		int cantidad = 0;
+		String texto;
+
+		do {
+			texto = JOptionPane.showInputDialog(this, "¿Cuántas cuotas paga?\n(quedan " + cuotasPorPagar + ")",
+					"Pagar cuota", JOptionPane.QUESTION_MESSAGE);
+			if (texto == null) {
+				return 0;
+			}
+			cantidad = Integer.parseInt(texto);
+			if (cantidad <= 0 || cantidad > cuotasPorPagar) {
+				JOptionPane.showMessageDialog(this, "Solo quedan " + cuotasPorPagar + " cuotas.", "Aviso",
+						JOptionPane.WARNING_MESSAGE);
+			}
+		} while (cantidad <= 0 || cantidad > cuotasPorPagar);
+
+		return cantidad;
+	}
+
+	double calcularImportePago(int cuotasPagar, double cuota) {
+		return cuotasPagar * cuota;
+	}
+
+	double calcularDeudaPendiente(int cuotasFaltan, double cuota) {
+		return cuotasFaltan * cuota;
+	}
+
+	void mostrarPagoCuotas(int cuotasPagar, double importe, int cuotasFaltan, double debeAun) {
+		textArea.setText("PAGO DE CUOTAS\n");
+		textArea.append("Paga hoy  : " + cuotasPagar + " cuotas\n");
+		textArea.append("Importe   : S/ " + importe + "\n");
+		textArea.append("Le faltan : " + cuotasFaltan + " cuotas\n");
+		textArea.append("Debe aún  : S/ " + debeAun);
 	}
 
 	protected void actionPerformedBtnResumen(ActionEvent e) {
