@@ -144,7 +144,7 @@ public class DlgCredito extends JDialog implements ActionListener {
 		}
 	}
 
-	// DECLARACION DE VARIABLES
+	// DECLARACION DE VARIABLES.
 
 	int modelo, cantidad, cuotas;
 	double precio, interes, total, cuota;
@@ -156,16 +156,15 @@ public class DlgCredito extends JDialog implements ActionListener {
 
 	protected void actionPerformedBtnRegistrar(ActionEvent e) {
 
-		// ENTRADO DE DATOS
-
+		// ENTRADO DE DATOS.
 		ingresarDatos();
 
-		// PROCESO DE CALCULO
+		// PROCESO DE CALCULO.
 
 		calcularPrecioEInteres();
 		calcularImportes();
 
-		// SALIDA DE RESULTADOS
+		// SALIDA DE RESULTADOS.
 
 		confirmarYRegistrar();
 	}
