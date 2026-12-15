@@ -13,143 +13,239 @@ import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.JOptionPane;
 
-// Grupo 3 · Cotizar  (menú Ventas › Cotizar)
-// La ventana ya está armada: NO se toca la GUI. Solo se programa dentro de los botones.
+// Grupo 3 · Cotizar (menú Ventas › Cotizar)
+// La ventana ya está armada: NO se toca la GUI.
 public class DlgCotizar extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	private JLabel lblModelo;
-	private JComboBox<String> cboModelo;
-	private JLabel lblPresupuesto;
-	private JTextField txtPresupuesto;
-	private JButton btnCotizar;
-	private JButton btnSeparar;
-	private JButton btnTabla;
-	private JButton btnResumen;
-	private JButton btnBorrar;
-	private JScrollPane scrollPane;
-	private JTextArea textArea;
+    private static final long serialVersionUID = 1L;
+    private JLabel lblModelo;
+    private JComboBox<String> cboModelo;
+    private JLabel lblPresupuesto;
+    private JTextField txtPresupuesto;
+    private JButton btnCotizar;
+    private JButton btnSeparar;
+    private JButton btnTabla;
+    private JButton btnResumen;
+    private JButton btnBorrar;
+    private JScrollPane scrollPane;
+    private JTextArea textArea;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		try {
-			DlgCotizar dialog = new DlgCotizar();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+        try {
+            DlgCotizar dialog = new DlgCotizar();
+            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+            dialog.setVisible(true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
-	/**
-	 * Create the dialog.
-	 */
-	public DlgCotizar() {
-		setModal(true);
-		setResizable(false);
-		setIconImage(Toolkit.getDefaultToolkit().getImage(DlgCotizar.class.getResource("/img/cotizar.png")));
-		setTitle("Cotizar");
-		setBounds(100, 100, 466, 480);
-		getContentPane().setLayout(null);
+    /**
+     * Create the dialog.
+     */
+    public DlgCotizar() {
+        setModal(true);
+        setResizable(false);
+        setIconImage(Toolkit.getDefaultToolkit().getImage(DlgCotizar.class.getResource("/img/cotizar.png")));
+        setTitle("Cotizar");
+        setBounds(100, 100, 466, 480);
+        getContentPane().setLayout(null);
 
-		lblModelo = new JLabel("Modelo");
-		lblModelo.setBounds(10, 12, 110, 23);
-		getContentPane().add(lblModelo);
+        lblModelo = new JLabel("Modelo");
+        lblModelo.setBounds(10, 12, 110, 23);
+        getContentPane().add(lblModelo);
 
-		cboModelo = new JComboBox<String>();
-		cboModelo.setModel(new DefaultComboBoxModel<String>(new String[] {"Suavestar", "Springwall", "Paraiso", "Drimer", "Cisne"}));
-		cboModelo.setBounds(125, 12, 160, 23);
-		getContentPane().add(cboModelo);
+        cboModelo = new JComboBox<String>();
+        cboModelo.setModel(new DefaultComboBoxModel<String>(new String[] {"Suavestar", "Springwall", "Paraiso", "Drimer", "Cisne"}));
+        cboModelo.setBounds(125, 12, 160, 23);
+        getContentPane().add(cboModelo);
 
-		lblPresupuesto = new JLabel("Presupuesto");
-		lblPresupuesto.setBounds(10, 44, 110, 23);
-		getContentPane().add(lblPresupuesto);
+        lblPresupuesto = new JLabel("Presupuesto");
+        lblPresupuesto.setBounds(10, 44, 110, 23);
+        getContentPane().add(lblPresupuesto);
 
-		txtPresupuesto = new JTextField();
-		txtPresupuesto.setBounds(125, 44, 160, 23);
-		getContentPane().add(txtPresupuesto);
-		txtPresupuesto.setColumns(10);
+        txtPresupuesto = new JTextField();
+        txtPresupuesto.setBounds(125, 44, 160, 23);
+        getContentPane().add(txtPresupuesto);
+        txtPresupuesto.setColumns(10);
 
-		btnCotizar = new JButton("Cotizar");
-		btnCotizar.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_cotizar.png")));
-		btnCotizar.addActionListener(this);
-		btnCotizar.setBounds(300, 12, 146, 25);
-		getContentPane().add(btnCotizar);
+        btnCotizar = new JButton("Cotizar");
+        btnCotizar.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_cotizar.png")));
+        btnCotizar.addActionListener(this);
+        btnCotizar.setBounds(300, 12, 146, 25);
+        getContentPane().add(btnCotizar);
 
-		btnSeparar = new JButton("Separar");
-		btnSeparar.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_separar.png")));
-		btnSeparar.addActionListener(this);
-		btnSeparar.setBounds(300, 42, 146, 25);
-		getContentPane().add(btnSeparar);
+        btnSeparar = new JButton("Separar");
+        btnSeparar.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_separar.png")));
+        btnSeparar.addActionListener(this);
+        btnSeparar.setBounds(300, 42, 146, 25);
+        getContentPane().add(btnSeparar);
 
-		btnTabla = new JButton("Tabla");
-		btnTabla.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_tabla.png")));
-		btnTabla.addActionListener(this);
-		btnTabla.setBounds(300, 72, 146, 25);
-		getContentPane().add(btnTabla);
+        btnTabla = new JButton("Tabla");
+        btnTabla.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_tabla.png")));
+        btnTabla.addActionListener(this);
+        btnTabla.setBounds(300, 72, 146, 25);
+        getContentPane().add(btnTabla);
 
-		btnResumen = new JButton("Resumen");
-		btnResumen.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_resumen.png")));
-		btnResumen.addActionListener(this);
-		btnResumen.setBounds(300, 102, 146, 25);
-		getContentPane().add(btnResumen);
+        btnResumen = new JButton("Resumen");
+        btnResumen.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_resumen.png")));
+        btnResumen.addActionListener(this);
+        btnResumen.setBounds(300, 102, 146, 25);
+        getContentPane().add(btnResumen);
 
-		btnBorrar = new JButton("Borrar");
-		btnBorrar.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_borrar.png")));
-		btnBorrar.addActionListener(this);
-		btnBorrar.setBounds(300, 132, 146, 25);
-		getContentPane().add(btnBorrar);
+        btnBorrar = new JButton("Borrar");
+        btnBorrar.setIcon(new ImageIcon(DlgCotizar.class.getResource("/img/btn_borrar.png")));
+        btnBorrar.addActionListener(this);
+        btnBorrar.setBounds(300, 132, 146, 25);
+        getContentPane().add(btnBorrar);
 
-		scrollPane = new JScrollPane();
-		scrollPane.setBounds(10, 170, 430, 260);
-		getContentPane().add(scrollPane);
+        scrollPane = new JScrollPane();
+        scrollPane.setBounds(10, 170, 430, 260);
+        getContentPane().add(scrollPane);
 
-		textArea = new JTextArea();
-		textArea.setFont(new Font("Monospaced", Font.PLAIN, 13));
-		scrollPane.setViewportView(textArea);
-	}
+        textArea = new JTextArea();
+        textArea.setFont(new Font("Monospaced", Font.PLAIN, 13));
+        scrollPane.setViewportView(textArea);
+    }
 
-	public void actionPerformed(ActionEvent e) {
-		if (e.getSource() == btnCotizar) {
-			actionPerformedBtnCotizar(e);
-		}
-		if (e.getSource() == btnSeparar) {
-			actionPerformedBtnSeparar(e);
-		}
-		if (e.getSource() == btnTabla) {
-			actionPerformedBtnTabla(e);
-		}
-		if (e.getSource() == btnResumen) {
-			actionPerformedBtnResumen(e);
-		}
-		if (e.getSource() == btnBorrar) {
-			actionPerformedBtnBorrar(e);
-		}
-	}
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == btnCotizar) {
+            actionPerformedBtnCotizar(e);
+        }
+        if (e.getSource() == btnSeparar) {
+            actionPerformedBtnSeparar(e);
+        }
+        if (e.getSource() == btnTabla) {
+            actionPerformedBtnTabla(e);
+        }
+        if (e.getSource() == btnResumen) {
+            actionPerformedBtnResumen(e);
+        }
+        if (e.getSource() == btnBorrar) {
+            actionPerformedBtnBorrar(e);
+        }
+    }
 
-	protected void actionPerformedBtnCotizar(ActionEvent e) {
-		// Tarea 1: Cotizar — lo programa el grupo
-	}
+    protected void actionPerformedBtnCotizar(ActionEvent e) {
+        // Tarea 1: Cotizar — lo programa el grupo
+    }
 
-	protected void actionPerformedBtnSeparar(ActionEvent e) {
-		// Tarea 2: Separar — lo programa el grupo
-	}
+    protected void actionPerformedBtnSeparar(ActionEvent e) {
+        // Tarea 2: Separar — lo programa el grupo
+    }
 
-	protected void actionPerformedBtnTabla(ActionEvent e) {
-		// Tarea 3: Tabla — lo programa el grupo
-	}
+    protected void actionPerformedBtnTabla(ActionEvent e) {
 
-	protected void actionPerformedBtnResumen(ActionEvent e) {
-		// Tarea 4: Resumen — lo programa el grupo
-	}
+        // Tarea 3: Tabla
 
-	protected void actionPerformedBtnBorrar(ActionEvent e) {
-		cboModelo.setSelectedIndex(0);
-		txtPresupuesto.setText("");
-		textArea.setText("");
-		cboModelo.requestFocus();
-	}
+        // Declaracion de variables
+        String respuesta;
+        int modelo, cantidad;
+        double precio, importe, descuento, total;
+
+        // Solicitar cantidad de unidades
+        respuesta = JOptionPane.showInputDialog(
+                this,
+                "¿Hasta cuántas unidades?",
+                "10");
+
+        // Si presiona Cancelar, no hace nada
+        if (respuesta == null) {
+            return;
+        }
+
+        // Convertir la cantidad a entero
+        try {
+            cantidad = Integer.parseInt(respuesta.trim());
+        } catch (NumberFormatException ex) {
+
+            // Error si ingresa letras o decimales
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Elige de 1 a 20 unidades.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Validar cantidades menores a 1 o mayores a 20
+        if (cantidad < 1 || cantidad > 20) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Elige de 1 a 20 unidades.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Obtener modelo seleccionado
+        modelo = cboModelo.getSelectedIndex();
+
+        // Obtener precio de las variables globales
+        switch (modelo) {
+            case 0:
+                precio = DulceDescanso.precioColchon0;
+                break;
+            case 1:
+                precio = DulceDescanso.precioColchon1;
+                break;
+            case 2:
+                precio = DulceDescanso.precioColchon2;
+                break;
+            case 3:
+                precio = DulceDescanso.precioColchon3;
+                break;
+            default:
+                precio = DulceDescanso.precioColchon4;
+                break;
+        }
+
+        // Limpiar el area de resultados
+        textArea.setText("");
+
+        // Mostrar encabezado
+        textArea.append("Cant.    Total\n");
+        textArea.append("------------------------\n");
+
+        // Generar tabla de precios
+        for (int i = 1; i <= cantidad; i++) {
+
+            // Calcular importe
+            importe = precio * i;
+
+            // Calcular descuento
+            if (i <= 2) {
+                descuento = 0;
+            } else if (i <= 5) {
+                descuento = importe * 0.05;
+            } else {
+                descuento = importe * 0.10;
+            }
+
+            // Calcular total a pagar
+            total = importe - descuento;
+
+            // Mostrar resultados
+            textArea.append(String.format(
+                    java.util.Locale.US,
+                    "%4d     S/ %.2f%n", i, total));
+        }
+    }
+
+    protected void actionPerformedBtnResumen(ActionEvent e) {
+        // Tarea 4: Resumen — lo programa el grupo
+    }
+
+    protected void actionPerformedBtnBorrar(ActionEvent e) {
+        cboModelo.setSelectedIndex(0);
+        txtPresupuesto.setText("");
+        textArea.setText("");
+        cboModelo.requestFocus();
+    }
 }
