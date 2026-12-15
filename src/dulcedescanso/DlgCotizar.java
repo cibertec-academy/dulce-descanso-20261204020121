@@ -4,12 +4,14 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
@@ -60,7 +62,8 @@ public class DlgCotizar extends JDialog implements ActionListener {
 		getContentPane().add(lblModelo);
 
 		cboModelo = new JComboBox<String>();
-		cboModelo.setModel(new DefaultComboBoxModel<String>(new String[] {"Suavestar", "Springwall", "Paraiso", "Drimer", "Cisne"}));
+		cboModelo.setModel(new DefaultComboBoxModel<String>(
+				new String[] { "Suavestar", "Springwall", "Paraiso", "Drimer", "Cisne" }));
 		cboModelo.setBounds(125, 12, 160, 23);
 		getContentPane().add(cboModelo);
 
@@ -132,6 +135,78 @@ public class DlgCotizar extends JDialog implements ActionListener {
 
 	protected void actionPerformedBtnCotizar(ActionEvent e) {
 		// Tarea 1: Cotizar — lo programa el grupo
+		// Declaracion de variables
+		int indice, cantidad, rpta;
+		double presupuesto, precio = 0, importeCompra, porcDesc, descuento, total, sobra;
+		String modelo;
+
+		// Entrada de datos
+		presupuesto = Double.parseDouble(txtPresupuesto.getText());
+		if (presupuesto <= 0) {
+			JOptionPane.showMessageDialog(this, "El presupuesto debe ser mayor a 0.");
+			return;
+		}
+		indice = cboModelo.getSelectedIndex();
+		modelo = cboModelo.getSelectedItem().toString();
+
+		// Proceso de calculo
+		switch (indice) {
+		case 0:
+			precio = DulceDescanso.precioColchon0;
+			break;
+		case 1:
+			precio = DulceDescanso.precioColchon1;
+			break;
+		case 2:
+			precio = DulceDescanso.precioColchon2;
+			break;
+		case 3:
+			precio = DulceDescanso.precioColchon3;
+			break;
+		default:
+			precio = DulceDescanso.precioColchon4;
+			break;
+		}
+
+		cantidad = (int) (presupuesto / precio);
+		if (cantidad == 0) {
+			JOptionPane.showMessageDialog(this, "No alcanza ni para 1 colchón.", "Cotizar",
+					JOptionPane.INFORMATION_MESSAGE);
+			return;
+		}
+
+		importeCompra = cantidad * precio;
+		if (cantidad >= 3 && cantidad <= 5) {
+			porcDesc = 5;
+		} else if (cantidad >= 6) {
+			porcDesc = 10;
+		} else {
+			porcDesc = 0;
+		}
+
+		descuento = importeCompra * (porcDesc / 100.0);
+		total = importeCompra - descuento;
+		sobra = presupuesto - total;
+
+		rpta = JOptionPane.showConfirmDialog(this,
+				"¿Guardar la cotización de " + cantidad + " " + modelo + " por S/ " + total + "?", "Confirmar",
+				JOptionPane.YES_NO_OPTION);
+		if (rpta != JOptionPane.YES_OPTION) {
+			return;
+		}
+
+		cotizaciones++;
+		totalCotizado += total;
+		ultimaCotizacionTotal = total;
+
+		// Salida de resultados
+		textArea.setText("COTIZACIÓN N° " + cotizaciones + "\n");
+		textArea.append("Modelo      : " + modelo + "\n");
+		textArea.append(String.format("Presupuesto : S/ %.2f\n", presupuesto));
+		textArea.append("Le alcanza  : " + cantidad + " colchones\n");
+		textArea.append(String.format("Descuento   : %.0f %%\n", porcDesc));
+		textArea.append(String.format("Total       : S/ %.2f\n", total));
+		textArea.append(String.format("Le sobra    : S/ %.2f", sobra));
 	}
 
 	protected void actionPerformedBtnSeparar(ActionEvent e) {
@@ -152,4 +227,9 @@ public class DlgCotizar extends JDialog implements ActionListener {
 		textArea.setText("");
 		cboModelo.requestFocus();
 	}
+
+	// Variables globales de Cotizar (Grupo03)
+	static int cotizaciones = 0;
+	static double totalCotizado = 0;
+	static double ultimaCotizacionTotal = 0;
 }
