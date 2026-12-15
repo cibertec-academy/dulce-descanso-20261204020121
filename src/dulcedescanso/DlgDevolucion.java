@@ -1,18 +1,22 @@
 package dulcedescanso;
 
 import java.awt.Font;
+
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+
 
 // Grupo 6 · Devoluciones  (menú Servicios › Devoluciones)
 // La ventana ya está armada: NO se toca la GUI. Solo se programa dentro de los botones.
@@ -34,7 +38,11 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 	private JButton btnBorrar;
 	private JScrollPane scrollPane;
 	private JTextArea textArea;
-
+	
+	///VARIABLE BTN 2
+		double 		importeUltimoReembolso = 0;
+	
+	
 	/**
 	 * Launch the application.
 	 */
@@ -154,10 +162,71 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 
 	protected void actionPerformedBtnDevolver(ActionEvent e) {
 		// Tarea 1: Devolver — lo programa el grupo
-	}
-
+		
+	
+			}
+							
 	protected void actionPerformedBtnReembolsar(ActionEvent e) {
 		// Tarea 2: Reembolsar — lo programa el grupo
+		
+			// Declaración de variables locales
+		
+			int 			opcion = 0;
+			double 			recibe = 0;
+			String 			Temporal, tipo_Pago = "";
+
+			// Se Valida si ya se registró una devolución (IMPORTAR JOPTIONPANE Ctrl + Shift + O)
+			
+			if (importeUltimoReembolso == 0) {
+				JOptionPane.showMessageDialog(this, "Primero registra una devolución.",
+						"Aviso", JOptionPane.WARNING_MESSAGE);
+				return;
+			}
+
+			// Se Pide la forma de devolución validando con do-while
+			
+			do {
+				Temporal= JOptionPane.showInputDialog(this,
+						"¿Cómo devolvemos el dinero?\n1 Efectivo · 2 Tarjeta · 3 Vale (+10 %)",
+						"Reembolsar", JOptionPane.QUESTION_MESSAGE);
+
+				if (Temporal == null) {
+					return;
+				}
+
+				opcion = Integer.parseInt(Temporal);
+
+				if (opcion < 1 || opcion > 3) {
+					JOptionPane.showMessageDialog(this, "Elige Opcion 1, Opcion 2 o Opcion 3.",
+							"Aviso", JOptionPane.WARNING_MESSAGE);
+				}
+			} while (opcion < 1 || opcion > 3);
+
+			// Se Calcula el monto a recibir según la opción elegida
+			
+			switch (opcion) {
+				case 1:
+					tipo_Pago  = "Efectivo";
+					recibe = importeUltimoReembolso;
+					break;
+				case 2:
+					tipo_Pago  = "Tarjeta";
+					recibe = importeUltimoReembolso;
+					break;
+				case 3:
+					tipo_Pago = "Vale (+10 %)";
+					recibe = importeUltimoReembolso * 1.10;
+					break;
+			}
+
+			// Salida de resultados
+			
+			textArea.setText("REEMBOLSO\n");
+			textArea.append("Reembolso : S/ " + String.format("%.2f", importeUltimoReembolso) + "\n");
+			textArea.append("Forma     : " + tipo_Pago  + "\n");
+			textArea.append("Recibe    : S/ " + String.format("%.2f", recibe));
+			
+				
 	}
 
 	protected void actionPerformedBtnTabla(ActionEvent e) {
@@ -165,7 +234,13 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 	}
 
 	protected void actionPerformedBtnResumen(ActionEvent e) {
-		// Tarea 4: Resumen — lo programa el grupo   HOLAAAAAAAAAAAAAAAAAAAA 123 DSSSDSSDSDS
+		// Tarea 4: Resumen — lo programa el grupo 
+		
+		
+		
+		
+		
+		
 	}
 
 	protected void actionPerformedBtnBorrar(ActionEvent e) {
