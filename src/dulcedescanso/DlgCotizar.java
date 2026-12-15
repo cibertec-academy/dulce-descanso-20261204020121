@@ -323,7 +323,46 @@ public class DlgCotizar extends JDialog implements ActionListener {
     }
 
     protected void actionPerformedBtnResumen(ActionEvent e) {
-        // Tarea 4: Resumen — lo programa el grupo
+        
+    	// Tarea 4: Resumen
+    	
+    	// Declaración de variables
+        
+    	double promedio;
+        double precioSuavestar;
+        double precioSpringwall;
+        double precioParaiso;
+        double precioDrimer;
+        double precioCisne;
+
+        // Proceso de cálculo
+        
+        if (cotizaciones == 0) {
+            JOptionPane.showMessageDialog(this, "Aún no hay cotizaciones.");
+            return;
+        }
+
+        promedio = totalCotizado / cotizaciones;
+
+        precioSuavestar = DulceDescanso.precioColchon0 * 0.90;
+        precioSpringwall = DulceDescanso.precioColchon1 * 0.90;
+        precioParaiso = DulceDescanso.precioColchon2 * 0.90;
+        precioDrimer = DulceDescanso.precioColchon3 * 0.90;
+        precioCisne = DulceDescanso.precioColchon4 * 0.90;
+
+        // Salida de resultados
+        
+        textArea.setText("RESUMEN DE COTIZACIONES\n");
+        textArea.append("Cotizaciones : " + cotizaciones + "\n");
+        textArea.append(String.format("Cotizado     : S/ %.2f\n", totalCotizado));
+        textArea.append(String.format("Promedio     : S/ %.2f\n", promedio));
+        textArea.append("Precio con 10 %:\n");
+        textArea.append(String.format("  Suavestar  S/ %.2f\n", precioSuavestar));
+        textArea.append(String.format("  Springwall S/ %.2f\n", precioSpringwall));
+        textArea.append(String.format("  Paraiso    S/ %.2f\n", precioParaiso));
+        textArea.append(String.format("  Drimer     S/ %.2f\n", precioDrimer));
+        textArea.append(String.format("  Cisne      S/ %.2f\n", precioCisne));
+    	
     }
 
     protected void actionPerformedBtnBorrar(ActionEvent e) {
