@@ -17,7 +17,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
-
 // Grupo 6 · Devoluciones  (menú Servicios › Devoluciones)
 // La ventana ya está armada: NO se toca la GUI. Solo se programa dentro de los botones.
 public class DlgDevolucion extends JDialog implements ActionListener {
@@ -38,11 +37,11 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 	private JButton btnBorrar;
 	private JScrollPane scrollPane;
 	private JTextArea textArea;
-	
-	///VARIABLE BTN 2
-		double 		importeUltimoReembolso = 0;
-	
-	
+	public static int cantidadDevoluciones = 1;
+	public static double importeTotalReembolsado = 1.1;
+	/// VARIABLE BTN 2
+	double importeUltimoReembolso = 0;
+
 	/**
 	 * Launch the application.
 	 */
@@ -72,7 +71,8 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 		getContentPane().add(lblModelo);
 
 		cboModelo = new JComboBox<String>();
-		cboModelo.setModel(new DefaultComboBoxModel<String>(new String[] {"Suavestar", "Springwall", "Paraiso", "Drimer", "Cisne"}));
+		cboModelo.setModel(new DefaultComboBoxModel<String>(
+				new String[] { "Suavestar", "Springwall", "Paraiso", "Drimer", "Cisne" }));
 		cboModelo.setBounds(125, 12, 160, 23);
 		getContentPane().add(cboModelo);
 
@@ -99,7 +99,8 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 		getContentPane().add(lblMotivo);
 
 		cboMotivo = new JComboBox<String>();
-		cboMotivo.setModel(new DefaultComboBoxModel<String>(new String[] {"Fallado", "No le gustó", "Talla equivocada"}));
+		cboMotivo.setModel(
+				new DefaultComboBoxModel<String>(new String[] { "Fallado", "No le gustó", "Talla equivocada" }));
 		cboMotivo.setBounds(125, 108, 160, 23);
 		getContentPane().add(cboMotivo);
 
@@ -162,76 +163,75 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 
 	protected void actionPerformedBtnDevolver(ActionEvent e) {
 		// Tarea 1: Devolver — lo programa el grupo
-		
-	
-			}
-							
+
+	}
+
 	protected void actionPerformedBtnReembolsar(ActionEvent e) {
 		// Tarea 2: Reembolsar — lo programa el grupo
-		
-			// Declaración de variables locales
-		
-			int 			opcion = 0;
-			double 			recibe = 0;
-			String 			Temporal, tipo_Pago = "";
 
-			// Se Valida si ya se registró una devolución (IMPORTAR JOPTIONPANE Ctrl + Shift + O)
-			
-			if (importeUltimoReembolso == 0) {
-				JOptionPane.showMessageDialog(this, "Primero registra una devolución.",
-						"Aviso", JOptionPane.WARNING_MESSAGE);
+		// Declaración de variables locales
+
+		int opcion = 0;
+		double recibe = 0;
+		String Temporal, tipo_Pago = "";
+
+		// Se Valida si ya se registró una devolución (IMPORTAR JOPTIONPANE Ctrl + Shift
+		// + O)
+
+		if (importeUltimoReembolso == 0) {
+			JOptionPane.showMessageDialog(this, "Primero registra una devolución.", "Aviso",
+					JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		// Se Pide la forma de devolución validando con do-while
+
+		do {
+			Temporal = JOptionPane.showInputDialog(this,
+					"¿Cómo devolvemos el dinero?\n1 Efectivo · 2 Tarjeta · 3 Vale (+10 %)", "Reembolsar",
+					JOptionPane.QUESTION_MESSAGE);
+
+			if (Temporal == null) {
 				return;
 			}
 
-			// Se Pide la forma de devolución validando con do-while
-			
-			do {
-				Temporal= JOptionPane.showInputDialog(this,
-						"¿Cómo devolvemos el dinero?\n1 Efectivo · 2 Tarjeta · 3 Vale (+10 %)",
-						"Reembolsar", JOptionPane.QUESTION_MESSAGE);
+			opcion = Integer.parseInt(Temporal);
 
-				if (Temporal == null) {
-					return;
-				}
-
-				opcion = Integer.parseInt(Temporal);
-
-				if (opcion < 1 || opcion > 3) {
-					JOptionPane.showMessageDialog(this, "Elige Opcion 1, Opcion 2 o Opcion 3.",
-							"Aviso", JOptionPane.WARNING_MESSAGE);
-				}
-			} while (opcion < 1 || opcion > 3);
-
-			// Se Calcula el monto a recibir según la opción elegida
-			
-			switch (opcion) {
-				case 1:
-					tipo_Pago  = "Efectivo";
-					recibe = importeUltimoReembolso;
-					break;
-				case 2:
-					tipo_Pago  = "Tarjeta";
-					recibe = importeUltimoReembolso;
-					break;
-				case 3:
-					tipo_Pago = "Vale (+10 %)";
-					recibe = importeUltimoReembolso * 1.10;
-					break;
+			if (opcion < 1 || opcion > 3) {
+				JOptionPane.showMessageDialog(this, "Elige Opcion 1, Opcion 2 o Opcion 3.", "Aviso",
+						JOptionPane.WARNING_MESSAGE);
 			}
+		} while (opcion < 1 || opcion > 3);
 
-			// Salida de resultados
-			
-			textArea.setText("REEMBOLSO\n");
-			textArea.append("Reembolso : S/ " + String.format("%.2f", importeUltimoReembolso) + "\n");
-			textArea.append("Forma     : " + tipo_Pago  + "\n");
-			textArea.append("Recibe    : S/ " + String.format("%.2f", recibe));
-			
-				
+		// Se Calcula el monto a recibir según la opción elegida
+
+		switch (opcion) {
+		case 1:
+			tipo_Pago = "Efectivo";
+			recibe = importeUltimoReembolso;
+			break;
+		case 2:
+			tipo_Pago = "Tarjeta";
+			recibe = importeUltimoReembolso;
+			break;
+		case 3:
+			tipo_Pago = "Vale (+10 %)";
+			recibe = importeUltimoReembolso * 1.10;
+			break;
+		}
+
+		// Salida de resultados
+
+		textArea.setText("REEMBOLSO\n");
+		textArea.append("Reembolso : S/ " + String.format("%.2f", importeUltimoReembolso) + "\n");
+		textArea.append("Forma     : " + tipo_Pago + "\n");
+		textArea.append("Recibe    : S/ " + String.format("%.2f", recibe));
+
 	}
 
 	protected void actionPerformedBtnTabla(ActionEvent e) {
 		// Tarea 3: Tabla — lo programa el grupo
-		
+
 		try {
 			// 1. Leer datos de la ventana
 			int modelo = cboModelo.getSelectedIndex();
@@ -247,11 +247,21 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 			// 3. Precio del modelo (variables globales de DulceDescanso)
 			double precio;
 			switch (modelo) {
-				case 0: precio = DulceDescanso.precioColchon0; break;
-				case 1: precio = DulceDescanso.precioColchon1; break;
-				case 2: precio = DulceDescanso.precioColchon2; break;
-				case 3: precio = DulceDescanso.precioColchon3; break;
-				default: precio = DulceDescanso.precioColchon4; break;
+			case 0:
+				precio = DulceDescanso.precioColchon0;
+				break;
+			case 1:
+				precio = DulceDescanso.precioColchon1;
+				break;
+			case 2:
+				precio = DulceDescanso.precioColchon2;
+				break;
+			case 3:
+				precio = DulceDescanso.precioColchon3;
+				break;
+			default:
+				precio = DulceDescanso.precioColchon4;
+				break;
 			}
 
 			// 4. Una fila cada 5 días: 5, 10, 15, 20, 25 y 30
@@ -266,7 +276,8 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 					porcentaje = 50;
 				}
 				double reembolso = precio * cantidad * porcentaje / 100.0;
-				textArea.append(String.format(java.util.Locale.US, "%3d  %3d   S/ %.2f\n", dias, porcentaje, reembolso));
+				textArea.append(
+						String.format(java.util.Locale.US, "%3d  %3d   S/ %.2f\n", dias, porcentaje, reembolso));
 			}
 		} catch (NumberFormatException ex) {
 			javax.swing.JOptionPane.showMessageDialog(this, "Ingrese una cantidad válida.");
@@ -275,13 +286,24 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 	}
 
 	protected void actionPerformedBtnResumen(ActionEvent e) {
-		// Tarea 4: Resumen — lo programa el grupo 
-		
-		
-		
-		
-		
-		
+		// Tarea 4: Resumen — lo programa el grupo
+		if (cantidadDevoluciones == 0) {
+			textArea.setText("Aún no hay devoluciones.");
+			return;
+		}
+
+		double promedio = importeTotalReembolsado / cantidadDevoluciones;
+
+		textArea.setText("RESUMEN DE DEVOLUCIONES\n");
+		textArea.append("Devoluciones : " + cantidadDevoluciones + "\n");
+		textArea.append(String.format("Reembolsado  : S/ %.2f\n", importeTotalReembolsado));
+		textArea.append(String.format("Promedio     : S/ %.2f\n", promedio));
+		textArea.append("Máximo (90 %):\n");
+		textArea.append(String.format("  %-10s S/ %.2f\n", "Suavestar", 499.0 * 0.90));
+		textArea.append(String.format("  %-10s S/ %.2f\n", "Springwall", 679.0 * 0.90));
+		textArea.append(String.format("  %-10s S/ %.2f\n", "Paraiso", 479.0 * 0.90));
+		textArea.append(String.format("  %-10s S/ %.2f\n", "Drimer", 749.0 * 0.90));
+		textArea.append(String.format("  %-10s S/ %.2f\n", "Cisne", 389.0 * 0.90));
 	}
 
 	protected void actionPerformedBtnBorrar(ActionEvent e) {
