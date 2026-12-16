@@ -231,6 +231,47 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 
 	protected void actionPerformedBtnTabla(ActionEvent e) {
 		// Tarea 3: Tabla — lo programa el grupo
+		
+		try {
+			// 1. Leer datos de la ventana
+			int modelo = cboModelo.getSelectedIndex();
+			int cantidad = Integer.parseInt(txtCantidad.getText().trim());
+
+			// 2. Validar
+			if (cantidad <= 0) {
+				javax.swing.JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor que 0.");
+				txtCantidad.requestFocus();
+				return;
+			}
+
+			// 3. Precio del modelo (variables globales de DulceDescanso)
+			double precio;
+			switch (modelo) {
+				case 0: precio = DulceDescanso.precioColchon0; break;
+				case 1: precio = DulceDescanso.precioColchon1; break;
+				case 2: precio = DulceDescanso.precioColchon2; break;
+				case 3: precio = DulceDescanso.precioColchon3; break;
+				default: precio = DulceDescanso.precioColchon4; break;
+			}
+
+			// 4. Una fila cada 5 días: 5, 10, 15, 20, 25 y 30
+			textArea.setText("Días  %    Reembolso\n");
+			for (int dias = 5; dias <= 30; dias += 5) {
+				int porcentaje;
+				if (dias <= 5) {
+					porcentaje = 90;
+				} else if (dias <= 15) {
+					porcentaje = 70;
+				} else {
+					porcentaje = 50;
+				}
+				double reembolso = precio * cantidad * porcentaje / 100.0;
+				textArea.append(String.format(java.util.Locale.US, "%3d  %3d   S/ %.2f\n", dias, porcentaje, reembolso));
+			}
+		} catch (NumberFormatException ex) {
+			javax.swing.JOptionPane.showMessageDialog(this, "Ingrese una cantidad válida.");
+			txtCantidad.requestFocus();
+		}
 	}
 
 	protected void actionPerformedBtnResumen(ActionEvent e) {
