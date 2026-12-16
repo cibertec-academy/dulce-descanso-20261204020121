@@ -173,7 +173,7 @@ public class DlgApartado extends JDialog implements ActionListener {
 		if(adelanto < adelantoMinimo ) {
 			JOptionPane.showMessageDialog(
 					this,
-					"EL ADELANTO MINIMO ES S/" + adelantoMinimo + "\n",
+					"EL ADELANTO MINIMO ES S/" + String.format("%.2f" ,adelantoMinimo) + "\n",
 					"DULCE DESCANSO",
 					JOptionPane.ERROR_MESSAGE);
 			return ;
@@ -260,11 +260,61 @@ public class DlgApartado extends JDialog implements ActionListener {
 	}
 
 	protected void actionPerformedBtnPlan(ActionEvent e) {
-		// Tarea 3: Plan — lo programa el grupo
+		
+		if (saldoUltimoApartado <= 0) {
+			JOptionPane.showMessageDialog(this, "No hay saldo pendiente.");
+			return;
+		}
+		double saldo = saldoUltimoApartado; // Copia para no tocar la global
+		int semana = 0;
+		textArea.setText("Semana\tAbono\tSaldo\n");
+		
+		while (saldo > 0) {
+			semana++;
+			double abono = Math.min(saldo, abonoUltimoApartado); // Elige el menor: el abono normal o lo que falta
+			saldo -= abono;
+
+			textArea.append(semana + "\tS/ " + abono + "\tS/ " + saldo + "\n");
+		}
+		textArea.append("Termina en " + semana + " semanas.");
 	}
 
 	protected void actionPerformedBtnResumen(ActionEvent e) {
 		// Tarea 4: Resumen — lo programa el grupo
+		if (cantidadApartados == 0) {
+			JOptionPane.showMessageDialog(this, "Aún no hay apartados.");
+			return;
+		}
+		// Calcular semanas restantes redondeadas hacia arriba
+		int semanas = (int) Math.ceil(saldoUltimoApartado / abonoUltimoApartado);
+
+		// Mostrar resumen general
+		textArea.setText("RESUMEN DE APARTADOS\n");
+		textArea.append("Apartados\t: " + cantidadApartados + "\n");
+		textArea.append("Saldo último\t: S/ " + saldoUltimoApartado + "\n");
+		textArea.append("Faltan\t: " + semanas + " semanas\n");
+		textArea.append("Adelanto mínimo:\n");
+
+		// Listar los 5 modelos reutilizando tu combo y tus métodos
+		for (int i = 0; i < 5; i++) {
+			String modelo = cboModelo.getItemAt(i).toString();
+			double precioModelo = 0 ;
+			if ( i == 0) {
+				precioModelo  = DulceDescanso.precioColchon0;
+			}else if (i == 1) {
+				precioModelo = DulceDescanso.precioColchon1;
+			}else if (i == 2) {
+				precioModelo = DulceDescanso.precioColchon2;
+			}else if (i == 3) {
+				precioModelo = DulceDescanso.precioColchon3;
+			} else {
+				precioModelo = DulceDescanso.precioColchon4;
+			}
+			double minimo = precioModelo * 0.20;
+			textArea.append(
+					"  " + String.format("%-12s", modelo) +
+					" S/ " + String.format("%.2f",minimo) + "\n");
+		}
 	}
 
 	protected void actionPerformedBtnBorrar(ActionEvent e) {
