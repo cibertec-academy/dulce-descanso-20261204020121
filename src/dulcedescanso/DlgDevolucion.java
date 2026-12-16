@@ -159,13 +159,80 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 			actionPerformedBtnBorrar(e);
 		}
 	}
-
-	protected void actionPerformedBtnDevolver(ActionEvent e) {
-		// Tarea 1: Devolver — lo programa el grupo
+	// Variables Globales
+		int colchonesDevueltos = 0;
+		int cantidaDeDevoluciones = 0;
+		double totalReembolsado = 0;
 		
-	
+		protected void actionPerformedBtnDevolver(ActionEvent e) {
+			// Tarea 1: Devolver — lo programa el grupo
+			
+			// Declaración de variables
+
+			int modelo, cantidad, dias, porcentaje, respuesta;
+			double precio, reembolso;
+			String motivo;
+			
+			// Entrada de datos
+			modelo = cboModelo.getSelectedIndex();
+			cantidad = Integer.parseInt(txtCantidad.getText());
+			dias = Integer.parseInt(txtDias.getText());
+			motivo = cboMotivo.getSelectedItem().toString();
+			
+			// Proceso de cálculo
+			if(cantidad <= 0) {
+				JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor que 0.");
+				return;
+			}		
+
+			if(dias > 30) {
+				JOptionPane.showMessageDialog(this, "Pasaron más de 30 días: no se acepta.");
+				return;
 			}
-							
+			
+			if(modelo == 0) {
+				precio = DulceDescanso.precioColchon0;
+			} else if(modelo == 1) {
+				precio = DulceDescanso.precioColchon1;
+			} else if(modelo == 2) {
+				precio = DulceDescanso.precioColchon2;
+			} else if(modelo == 3) {
+				precio = DulceDescanso.precioColchon3;
+			} else {
+				precio = DulceDescanso.precioColchon4;
+			}
+
+			if(motivo.equals("Fallado")) {
+				porcentaje = 100;
+			} else if(dias <= 7) {
+				porcentaje = 90;
+			} else if(dias <= 15) {
+				porcentaje = 70;
+			} else {
+				porcentaje = 50;
+			}
+			
+			reembolso = precio * cantidad * porcentaje / 100;
+
+			respuesta = JOptionPane.showConfirmDialog(this, "¿Registrar la devolución\npor S/ " + reembolso + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+			if(respuesta != JOptionPane.YES_OPTION) {
+				return;
+			}
+
+			cantidaDeDevoluciones++;
+			colchonesDevueltos += cantidad;
+			totalReembolsado += reembolso;
+			
+			// Salida de resultados
+			textArea.setText("DEVOLUCIÓN REGISTRADA \n\n");
+			textArea.append("Modelo : " + cboModelo.getSelectedItem() + "\n");
+			textArea.append("Cantidad : " + cantidad + "\n");
+			textArea.append("Días : " + dias + "\n");
+			textArea.append("Motivo : " + motivo + "\n");
+			textArea.append("Porcentaje : " + porcentaje + " %\n");
+			textArea.append("Reembolso : S/ " + reembolso);
+
+		}
 	protected void actionPerformedBtnReembolsar(ActionEvent e) {
 		// Tarea 2: Reembolsar — lo programa el grupo
 		
