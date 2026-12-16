@@ -146,7 +146,7 @@ public class DlgApartado extends JDialog implements ActionListener {
 		int cantidadApartados;
 		double saldoUltimoApartado, abonoUltimoApartado;
 
-		protected void actionPerformedBtnApartar(ActionEvent e) {
+	protected void actionPerformedBtnApartar(ActionEvent e) {
 			
 		// Declaracion de variable
 		int modelo;
@@ -216,7 +216,47 @@ public class DlgApartado extends JDialog implements ActionListener {
 	}
 
 	protected void actionPerformedBtnAbonar(ActionEvent e) {
-		// Tarea 2: Abonar — lo programa el grupo
+		//Declaracion de variables
+		double abono;
+		
+		// Proceso de calculo
+		if (saldoUltimoApartado <= 0) {
+		    JOptionPane.showMessageDialog(this, "No hay saldo pendiente.");
+		    return;
+		}
+				
+		abono = pedirAbono();
+		
+		if (abono == -1) {
+			return;
+		}
+		
+		double saldoAntes = saldoUltimoApartado;
+		saldoUltimoApartado -= abono;
+		
+		if (saldoUltimoApartado == 0) {
+		    JOptionPane.showMessageDialog(this, "¡Colchón pagado! Ya puede llevarlo.");
+		}
+		
+		// Salida de resultados
+		textArea.setText("ABONO \n");
+		textArea.append("Saldo antes : " + saldoAntes + "\n");
+		textArea.append("Abona       : " + abono + "\n");
+		textArea.append("Saldo ahora : " + saldoUltimoApartado + "\n");
+	}
+
+	private double pedirAbono() {
+		while (true) {
+			String entrada = JOptionPane.showInputDialog(this, "¿Cuánto abona? \n Saldo: S/ " + saldoUltimoApartado);
+			if (entrada == null) {
+				return -1;
+			}
+			double abono = Double.parseDouble(entrada);
+			if (abono >= 0.01 && abono <= saldoUltimoApartado) {
+				return abono;
+			}
+			JOptionPane.showMessageDialog(this, "El abono debe ser de S/ 0.01 a S/ " + saldoUltimoApartado);
+		}
 	}
 
 	protected void actionPerformedBtnPlan(ActionEvent e) {
