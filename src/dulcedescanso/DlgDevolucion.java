@@ -40,7 +40,7 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 	private JTextArea textArea;
 	
 	///VARIABLE BTN 2
-		double 		importeUltimoReembolso = 0;
+
 	
 	
 	/**
@@ -160,9 +160,9 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 		}
 	}
 	// Variables Globales
-		int colchonesDevueltos = 0;
-		int cantidaDeDevoluciones = 0;
-		double totalReembolsado = 0;
+		int cantidadDeDevoluciones = 0;
+		double importeTotalReembolsado = 0;
+		double importeUltimoReembolso = 0;		
 		
 		protected void actionPerformedBtnDevolver(ActionEvent e) {
 			// Tarea 1: Devolver — lo programa el grupo
@@ -183,8 +183,8 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 			if(cantidad <= 0) {
 				JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor que 0.");
 				return;
-			}		
-
+			}	
+			
 			if(dias > 30) {
 				JOptionPane.showMessageDialog(this, "Pasaron más de 30 días: no se acepta.");
 				return;
@@ -214,17 +214,18 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 			
 			reembolso = precio * cantidad * porcentaje / 100;
 
-			respuesta = JOptionPane.showConfirmDialog(this, "¿Registrar la devolución\npor S/ " + reembolso + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+			respuesta = JOptionPane.showConfirmDialog(this, 
+					"¿Registrar la devolución\npor S/ " + reembolso + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
 			if(respuesta != JOptionPane.YES_OPTION) {
 				return;
 			}
 
-			cantidaDeDevoluciones++;
-			colchonesDevueltos += cantidad;
-			totalReembolsado += reembolso;
+			cantidadDeDevoluciones++;
+			importeTotalReembolsado += cantidad;
+			importeUltimoReembolso = reembolso;
 			
 			// Salida de resultados
-			textArea.setText("DEVOLUCIÓN REGISTRADA \n\n");
+			textArea.setText("DEVOLUCIÓN N-" + cantidadDeDevoluciones + "\n");
 			textArea.append("Modelo : " + cboModelo.getSelectedItem() + "\n");
 			textArea.append("Cantidad : " + cantidad + "\n");
 			textArea.append("Días : " + dias + "\n");
