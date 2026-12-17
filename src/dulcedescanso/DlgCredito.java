@@ -17,6 +17,7 @@ import javax.swing.JTextField;
 
 // Grupo 2 · Venta a crédito  (menú Ventas › Venta a crédito)
 // La ventana ya está armada: NO se toca la GUI. Solo se programa dentro de los botones.
+
 public class DlgCredito extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
@@ -143,17 +144,165 @@ public class DlgCredito extends JDialog implements ActionListener {
 		}
 	}
 
+	// DECLARACION DE VARIABLES
+
+	int modelo, cantidad, cuotas;
+	double precio, interes, total, cuota;
+	String nombreModelo;
+
+	double importeTotalFinanciado = 0;
+	double cuotaUltimoCredito = 0;
+	int cuotasPorPagar = 0;
+
 	protected void actionPerformedBtnRegistrar(ActionEvent e) {
-		// Tarea 1: Registrar — lo programa el grupo
+
+		// ENTRADO DE DATOS
+		ingresarDatos();
+
+		// PROCESO DE CALCULO
+
+		calcularPrecioEInteres();
+		calcularImportes();
+
+		// SALIDA DE RESULTADOS
+
+		confirmarYRegistrar();
+	}
+
+	void ingresarDatos() {
+
+		try {
+			modelo = cboModelo.getSelectedIndex();
+			nombreModelo = cboModelo.getSelectedItem() != null ? cboModelo.getSelectedItem().toString() : "";
+
+			cantidad = Integer.parseInt(txtCantidad.getText().trim());
+			if (cantidad <= 0) {
+				mostrarError("La cantidad debe ser mayor que 0.");
+				txtCantidad.requestFocus();
+				return;
+			}
+
+			cuotas = Integer.parseInt(cboCuotas.getSelectedItem().toString().trim());
+			return;
+		} catch (NumberFormatException ex) {
+			mostrarError("Ingrese una cantidad numérica válida.");
+			txtCantidad.requestFocus();
+			return;
+		}
+	}
+
+	void mostrarError(String mensajeError) {
+		JOptionPane.showMessageDialog(this, mensajeError, "Error", JOptionPane.ERROR_MESSAGE);
+	}
+
+	void calcularPrecioEInteres() {
+		switch (modelo) {
+		case 0:
+			precio = 679.00;
+			interes = 8;
+			break;
+		case 1:
+			precio = 850.00;
+			interes = 10;
+			break;
+		case 2:
+			precio = 1100.00;
+			interes = 12;
+			break;
+		default: //
+			precio = 1400.00;
+			interes = 15;
+			break;
+		}
+	}
+
+	void calcularImportes() {
+
+		total = precio * cantidad;
+		total = total + (total * interes / 100.0);
+		cuota = total / cuotas;
+	}
+
+	void confirmarYRegistrar() {
+
+		String mensaje = String.format("¿Registrar el crédito de S/ %.2f en %d cuotas?", total, cuotas);
+		Object[] opciones = { "Sí", "No" };
+
+		int respuesta = JOptionPane.showOptionDialog(this, mensaje, "Confirmar crédito", JOptionPane.YES_NO_OPTION,
+				JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
+
+		if (respuesta == 0) {
+			importeTotalFinanciado += total;
+			cuotaUltimoCredito = cuota;
+			cuotasPorPagar = cuotas;
+
+			mostrarResultados();
+		} else if (respuesta == 0) {
+			return;
+		} else {
+			return;
+		}
+	}
+
+	void mostrarResultados() {
+
+		textArea.setText("CRÉDITO\n");
+		textArea.append("Modelo   : " + nombreModelo + "\n");
+		textArea.append("Cantidad : " + cantidad + "\n");
+		textArea.append("Precio   : S/ " + String.format("%.2f", precio) + "\n");
+		textArea.append("Interés  : " + String.format("%.0f", interes) + " %\n");
+		textArea.append("Total    : S/ " + String.format("%.2f", total) + "\n");
+		textArea.append("Cuotas   : " + cuotas + " de S/ " + String.format("%.2f", cuota));
 	}
 
 	protected void actionPerformedBtnCronograma(ActionEvent e) {
-		// Tarea 2: Cronograma — lo programa el grupo
-	}
 
-	double importeTotalFinanciado;
-	double cuotaUltimoCredito;
-	int cuotasPorPagar;
+		// Declaracion de variables
+		double deudaTotal, deudaActual;
+		double pago;
+
+		// Verificar si existen cuotas pendientes
+		if (cuotasPorPagar == 0) {
+
+			JOptionPane.showMessageDialog(this, "No hay cuotas por pagar.", "Cronograma",
+					JOptionPane.INFORMATION_MESSAGE);
+
+			return;
+		}
+
+		// Calcular deuda total
+		deudaTotal = cuotaUltimoCredito * cuotasPorPagar;
+
+		// Inicializar deuda actual
+		deudaActual = deudaTotal;
+
+		// Obtener importe de cada cuota
+		pago = cuotaUltimoCredito;
+
+		// Mostrar encabezado
+		textArea.setText("CRONOGRAMA DE PAGOS\n\n");
+
+		textArea.append("----------------------------------\n");
+
+		textArea.append("Cuota    Pago       Debe\n");
+
+		textArea.append("----------------------------------\n");
+
+		// Recorrer todas las cuotas
+		for (int i = 1; i <= cuotasPorPagar; i++) {
+
+			deudaActual = deudaActual - pago;
+
+			if (i == cuotasPorPagar) {
+				deudaActual = 0;
+			}
+
+			// Imprimir cada fila del cronograma
+			textArea.append(i + "       S/ " + pago + "       S/ " + deudaActual + "\n");
+
+		}
+
+	}
 
 	protected void actionPerformedBtnPagarCuota(ActionEvent e) {
 
@@ -213,8 +362,69 @@ public class DlgCredito extends JDialog implements ActionListener {
 		textArea.append("Debe aún  : S/ " + debeAun);
 	}
 
+	// 1. DECLARA ESTAS VARIABLES GLOBALES ^
+
+	private double importetotalFinanciado = 733.32;
+	private int cuotasporPagar = 4;
+	private double cuotaultimoCredito = 122;
+
 	protected void actionPerformedBtnResumen(ActionEvent e) {
 		// Tarea 4: Resumen — lo programa el grupo
+		if (importetotalFinanciado == 0) {
+			textArea.setText("Aún no hay créditos.");
+			return;
+		}
+
+		// 2 Calcular cuánto le deben del último crédito
+		double saldoPendiente = cuotasporPagar * cuotaultimoCredito;
+
+		// 3 Leer el modelo y la cantidad actual de la ventana
+		int indiceModelo = cboModelo.getSelectedIndex();
+		String nombreModelo = cboModelo.getSelectedItem().toString();
+		int cantidad = Integer.parseInt(txtCantidad.getText());
+
+		// Obtener precio base según el modelo (ajusta los nombres si en tu clase son
+		// distintos)
+		double precioBase = 0;
+		switch (indiceModelo) {
+		case 0:
+			precioBase = 499.00;
+			break;
+		case 1:
+			precioBase = 679.00;
+			break;
+		case 2:
+			precioBase = 549.00;
+			break;
+		default:
+			precioBase = 429.00;
+			break;
+		}
+
+		double subtotal = precioBase * cantidad;
+
+		// 4 Simular totales y cuotas para 3, 6 y 12 meses
+
+		double total3 = subtotal * 1.05;
+		double cuota3 = total3 / 3;
+
+		double total6 = subtotal * 1.08;
+		double cuota6 = total6 / 6;
+
+		double total12 = subtotal * 1.15;
+		double cuota12 = total12 / 12;
+
+		// 5 Imprimir el reporte con el formato exacto de la guía
+		String reporte = "RESUMEN DE CREDITOS\n";
+		reporte += String.format("Financiado : S/ %.2f\n", importetotalFinanciado);
+		reporte += String.format("Le deben   : %d cuotas = S/ %.2f\n", cuotasporPagar, saldoPendiente);
+		reporte += String.format("%s x %d:\n", nombreModelo, cantidad);
+		reporte += String.format("  3 cuotas: S/ %.2f (cuota S/ %.2f)\n", total3, cuota3);
+		reporte += String.format("  6 cuotas: S/ %.2f (cuota S/ %.2f)\n", total6, cuota6);
+		reporte += String.format("  12 cuotas: S/ %.2f (cuota S/ %.2f)", total12, cuota12);
+
+		textArea.setText(reporte);
+
 	}
 
 	protected void actionPerformedBtnBorrar(ActionEvent e) {
