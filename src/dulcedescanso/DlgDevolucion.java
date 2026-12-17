@@ -224,6 +224,7 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 			importeTotalReembolsado += cantidad;
 			importeUltimoReembolso = reembolso;
 			
+			
 			// Salida de resultados
 			textArea.setText("DEVOLUCIÓN N-" + cantidadDeDevoluciones + "\n");
 			textArea.append("Modelo : " + cboModelo.getSelectedItem() + "\n");
