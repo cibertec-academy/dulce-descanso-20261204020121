@@ -209,7 +209,8 @@ public class DlgCotizar extends JDialog implements ActionListener {
         cotizaciones++;
         totalCotizado += total;
         ultimaCotizacionTotal = total;
-
+        ultimaCotizacionModelo = modelo;
+        
         // Salida de resultados
         textArea.setText("COTIZACIÓN N° " + cotizaciones + "\n");
         textArea.append("Modelo      : " + modelo + "\n");
