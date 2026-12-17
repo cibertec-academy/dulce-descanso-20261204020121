@@ -220,6 +220,7 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 				return;
 			}
 
+			
 			cantidadDeDevoluciones++;
 			importeTotalReembolsado += cantidad;
 			importeUltimoReembolso = reembolso;
