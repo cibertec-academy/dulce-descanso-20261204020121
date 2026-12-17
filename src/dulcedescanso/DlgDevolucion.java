@@ -37,9 +37,8 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 	private JButton btnBorrar;
 	private JScrollPane scrollPane;
 	private JTextArea textArea;
-	
+
 	/// VARIABLE BTN 2
-	double importeUltimoReembolso = 0;
 
 	/**
 	 * Launch the application.
@@ -159,80 +158,82 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 			actionPerformedBtnBorrar(e);
 		}
 	}
+
 	// Variables Globales
-	int colchonesDevueltos = 0;
 	int cantidadDeDevoluciones = 0;
-	double totalReembolsado = 0;
-		
-		protected void actionPerformedBtnDevolver(ActionEvent e) {
-			// Tarea 1: Devolver — lo programa el grupo
-			
-			// Declaración de variables
+	double importeTotalReembolsado = 0;
+	double importeUltimoReembolso = 0;
 
-			int modelo, cantidad, dias, porcentaje, respuesta;
-			double precio, reembolso;
-			String motivo;
-			
-			// Entrada de datos
-			modelo = cboModelo.getSelectedIndex();
-			cantidad = Integer.parseInt(txtCantidad.getText());
-			dias = Integer.parseInt(txtDias.getText());
-			motivo = cboMotivo.getSelectedItem().toString();
-			
-			// Proceso de cálculo
-			if(cantidad <= 0) {
-				JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor que 0.");
-				return;
-			}		
+	protected void actionPerformedBtnDevolver(ActionEvent e) {
+		// Tarea 1: Devolver — lo programa el grupo
 
-			if(dias > 30) {
-				JOptionPane.showMessageDialog(this, "Pasaron más de 30 días: no se acepta.");
-				return;
-			}
-			
-			if(modelo == 0) {
-				precio = DulceDescanso.precioColchon0;
-			} else if(modelo == 1) {
-				precio = DulceDescanso.precioColchon1;
-			} else if(modelo == 2) {
-				precio = DulceDescanso.precioColchon2;
-			} else if(modelo == 3) {
-				precio = DulceDescanso.precioColchon3;
-			} else {
-				precio = DulceDescanso.precioColchon4;
-			}
+		// Declaración de variables
 
-			if(motivo.equals("Fallado")) {
-				porcentaje = 100;
-			} else if(dias <= 7) {
-				porcentaje = 90;
-			} else if(dias <= 15) {
-				porcentaje = 70;
-			} else {
-				porcentaje = 50;
-			}
-			
-			reembolso = precio * cantidad * porcentaje / 100;
+		int modelo, cantidad, dias, porcentaje, respuesta;
+		double precio, reembolso;
+		String motivo;
 
-			respuesta = JOptionPane.showConfirmDialog(this, "¿Registrar la devolución\npor S/ " + reembolso + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
-			if(respuesta != JOptionPane.YES_OPTION) {
-				return;
-			}
+		// Entrada de datos
+		modelo = cboModelo.getSelectedIndex();
+		cantidad = Integer.parseInt(txtCantidad.getText());
+		dias = Integer.parseInt(txtDias.getText());
+		motivo = cboMotivo.getSelectedItem().toString();
 
-			cantidadDeDevoluciones++;
-			colchonesDevueltos += cantidad;
-			totalReembolsado += reembolso;
-			
-			// Salida de resultados
-			textArea.setText("DEVOLUCIÓN REGISTRADA \n\n");
-			textArea.append("Modelo : " + cboModelo.getSelectedItem() + "\n");
-			textArea.append("Cantidad : " + cantidad + "\n");
-			textArea.append("Días : " + dias + "\n");
-			textArea.append("Motivo : " + motivo + "\n");
-			textArea.append("Porcentaje : " + porcentaje + " %\n");
-			textArea.append("Reembolso : S/ " + reembolso);
-
+		// Proceso de cálculo
+		if (cantidad <= 0) {
+			JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor que 0.");
+			return;
 		}
+
+		if (dias > 30) {
+			JOptionPane.showMessageDialog(this, "Pasaron más de 30 días: no se acepta.");
+			return;
+		}
+
+		if (modelo == 0) {
+			precio = DulceDescanso.precioColchon0;
+		} else if (modelo == 1) {
+			precio = DulceDescanso.precioColchon1;
+		} else if (modelo == 2) {
+			precio = DulceDescanso.precioColchon2;
+		} else if (modelo == 3) {
+			precio = DulceDescanso.precioColchon3;
+		} else {
+			precio = DulceDescanso.precioColchon4;
+		}
+
+		if (motivo.equals("Fallado")) {
+			porcentaje = 100;
+		} else if (dias <= 7) {
+			porcentaje = 90;
+		} else if (dias <= 15) {
+			porcentaje = 70;
+		} else {
+			porcentaje = 50;
+		}
+
+		reembolso = precio * cantidad * porcentaje / 100;
+
+		respuesta = JOptionPane.showConfirmDialog(this, "¿Registrar la devolución\npor S/ " + reembolso + "?",
+				"Confirmar", JOptionPane.YES_NO_OPTION);
+		if (respuesta != JOptionPane.YES_OPTION) {
+			return;
+		}
+
+		cantidadDeDevoluciones++;
+		importeTotalReembolsado += reembolso;
+		importeUltimoReembolso = reembolso;
+
+		// Salida de resultados
+		textArea.setText("DEVOLUCIÓN N-" + cantidadDeDevoluciones + "\n");
+		textArea.append("Modelo : " + cboModelo.getSelectedItem() + "\n");
+		textArea.append("Cantidad : " + cantidad + "\n");
+		textArea.append("Días : " + dias + "\n");
+		textArea.append("Motivo : " + motivo + "\n");
+		textArea.append("Porcentaje : " + porcentaje + " %\n");
+		textArea.append("Reembolso : S/ " + reembolso);
+
+	}
 
 	protected void actionPerformedBtnReembolsar(ActionEvent e) {
 		// Tarea 2: Reembolsar — lo programa el grupo
@@ -353,68 +354,48 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 		}
 	}
 
-	
 	protected void actionPerformedBtnResumen(ActionEvent e) {
 
-	    // TAREA 4: BOTON RESUMEN
+		// TAREA 4: RESUMEN DE DEVOLUCIONES
 
-	    // 1. Verificar si existen devoluciones
-	    if (cantidadDeDevoluciones == 0) {
+		// 1. Verificar si existen devoluciones
+		if (cantidadDeDevoluciones == 0) {
 
-	        textArea.setText("Aún no hay devoluciones.");
+			textArea.setText("Aún no hay devoluciones.");
 
-	        return;
-	    }
+			return;
+		}
 
-	    // 2. Calcular el promedio
-	    double promedio = totalReembolsado / cantidadDeDevoluciones;
+		// 2. Calcular el promedio
+		double promedio = importeTotalReembolsado / cantidadDeDevoluciones;
 
-	    // 3. Mostrar el encabezado
-	    textArea.setText("RESUMEN DE DEVOLUCIONES\n");
+		// 3. Mostrar encabezado
+		textArea.setText("RESUMEN DE DEVOLUCIONES\n");
 
-	    // 4. Mostrar la cantidad de devoluciones
-	    textArea.append("Devoluciones : "
-	            + cantidadDeDevoluciones + "\n");
+		// 4. Mostrar cantidad
+		textArea.append("Devoluciones : " + cantidadDeDevoluciones + "\n");
 
-	    // 5. Mostrar el total reembolsado
-	    textArea.append(String.format(
-	            "Reembolsado : S/ %.2f\n",
-	            totalReembolsado));
+		// 5. Mostrar total reembolsado
+		textArea.append(String.format("Reembolsado : S/ %.2f\n", importeTotalReembolsado));
 
-	    // 6. Mostrar el promedio
-	    textArea.append(String.format(
-	            "Promedio    : S/ %.2f\n",
-	            promedio));
+		// 6. Mostrar promedio
+		textArea.append(String.format("Promedio : S/ %.2f\n", promedio));
 
-	    // 7. Mostrar los cinco modelos al 90 %
-	    textArea.append("Máximo (90 %):\n");
+		// 7. Mostrar modelos al 90 %
+		textArea.append("Máximo (90 %):\n");
 
-	    textArea.append(String.format(
-	            " %-12s S/ %.2f\n",
-	            "Suavestar",
-	            DulceDescanso.precioColchon0 * 0.90));
+		textArea.append(String.format(" %-12s S/ %.2f\n", "Suavestar", DulceDescanso.precioColchon0 * 0.90));
 
-	    textArea.append(String.format(
-	            " %-12s S/ %.2f\n",
-	            "Springwall",
-	            DulceDescanso.precioColchon1 * 0.90));
+		textArea.append(String.format(" %-12s S/ %.2f\n", "Springwall", DulceDescanso.precioColchon1 * 0.90));
 
-	    textArea.append(String.format(
-	            " %-12s S/ %.2f\n",
-	            "Paraiso",
-	            DulceDescanso.precioColchon2 * 0.90));
+		textArea.append(String.format(" %-12s S/ %.2f\n", "Paraiso", DulceDescanso.precioColchon2 * 0.90));
 
-	    textArea.append(String.format(
-	            " %-12s S/ %.2f\n",
-	            "Drimer",
-	            DulceDescanso.precioColchon3 * 0.90));
+		textArea.append(String.format(" %-12s S/ %.2f\n", "Drimer", DulceDescanso.precioColchon3 * 0.90));
 
-	    textArea.append(String.format(
-	            " %-12s S/ %.2f\n",
-	            "Cisne",
-	            DulceDescanso.precioColchon4 * 0.90));
+		textArea.append(String.format(" %-12s S/ %.2f\n", "Cisne", DulceDescanso.precioColchon4 * 0.90));
 
 	}
+
 	protected void actionPerformedBtnBorrar(ActionEvent e) {
 		cboModelo.setSelectedIndex(0);
 		txtCantidad.setText("");
