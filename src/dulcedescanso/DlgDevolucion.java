@@ -37,8 +37,7 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 	private JButton btnBorrar;
 	private JScrollPane scrollPane;
 	private JTextArea textArea;
-	public static int cantidadDevoluciones = 1;
-	public static double importeTotalReembolsado = 1.1;
+	
 	/// VARIABLE BTN 2
 	double importeUltimoReembolso = 0;
 
@@ -354,27 +353,68 @@ public class DlgDevolucion extends JDialog implements ActionListener {
 		}
 	}
 
+	
 	protected void actionPerformedBtnResumen(ActionEvent e) {
-		// Tarea 4: Resumen — lo programa el grupo
-		if (cantidadDevoluciones == 0) {
-			textArea.setText("Aún no hay devoluciones.");
-			return;
-		}
 
-		double promedio = importeTotalReembolsado / cantidadDevoluciones;
+	    // TAREA 4: BOTON RESUMEN
 
-		textArea.setText("RESUMEN DE DEVOLUCIONES\n");
-		textArea.append("Devoluciones : " + cantidadDevoluciones + "\n");
-		textArea.append(String.format("Reembolsado  : S/ %.2f\n", importeTotalReembolsado));
-		textArea.append(String.format("Promedio     : S/ %.2f\n", promedio));
-		textArea.append("Máximo (90 %):\n");
-		textArea.append(String.format("  %-10s S/ %.2f\n", "Suavestar", 499.0 * 0.90));
-		textArea.append(String.format("  %-10s S/ %.2f\n", "Springwall", 679.0 * 0.90));
-		textArea.append(String.format("  %-10s S/ %.2f\n", "Paraiso", 479.0 * 0.90));
-		textArea.append(String.format("  %-10s S/ %.2f\n", "Drimer", 749.0 * 0.90));
-		textArea.append(String.format("  %-10s S/ %.2f\n", "Cisne", 389.0 * 0.90));
+	    // 1. Verificar si existen devoluciones
+	    if (cantidadDeDevoluciones == 0) {
+
+	        textArea.setText("Aún no hay devoluciones.");
+
+	        return;
+	    }
+
+	    // 2. Calcular el promedio
+	    double promedio = totalReembolsado / cantidadDeDevoluciones;
+
+	    // 3. Mostrar el encabezado
+	    textArea.setText("RESUMEN DE DEVOLUCIONES\n");
+
+	    // 4. Mostrar la cantidad de devoluciones
+	    textArea.append("Devoluciones : "
+	            + cantidadDeDevoluciones + "\n");
+
+	    // 5. Mostrar el total reembolsado
+	    textArea.append(String.format(
+	            "Reembolsado : S/ %.2f\n",
+	            totalReembolsado));
+
+	    // 6. Mostrar el promedio
+	    textArea.append(String.format(
+	            "Promedio    : S/ %.2f\n",
+	            promedio));
+
+	    // 7. Mostrar los cinco modelos al 90 %
+	    textArea.append("Máximo (90 %):\n");
+
+	    textArea.append(String.format(
+	            " %-12s S/ %.2f\n",
+	            "Suavestar",
+	            DulceDescanso.precioColchon0 * 0.90));
+
+	    textArea.append(String.format(
+	            " %-12s S/ %.2f\n",
+	            "Springwall",
+	            DulceDescanso.precioColchon1 * 0.90));
+
+	    textArea.append(String.format(
+	            " %-12s S/ %.2f\n",
+	            "Paraiso",
+	            DulceDescanso.precioColchon2 * 0.90));
+
+	    textArea.append(String.format(
+	            " %-12s S/ %.2f\n",
+	            "Drimer",
+	            DulceDescanso.precioColchon3 * 0.90));
+
+	    textArea.append(String.format(
+	            " %-12s S/ %.2f\n",
+	            "Cisne",
+	            DulceDescanso.precioColchon4 * 0.90));
+
 	}
-
 	protected void actionPerformedBtnBorrar(ActionEvent e) {
 		cboModelo.setSelectedIndex(0);
 		txtCantidad.setText("");
