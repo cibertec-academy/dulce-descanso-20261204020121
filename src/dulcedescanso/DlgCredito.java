@@ -156,30 +156,27 @@ public class DlgCredito extends JDialog implements ActionListener {
 	int cuotasPorPagar;
 
 	protected void actionPerformedBtnPagarCuota(ActionEvent e) {
-		// Declaración de variables
 
+		// Declaracion de variables
 		int cuotasPagar;
 		double importe, debeAun;
 
 		// Validar si hay cuotas por pagar
-
 		if (cuotasPorPagar == 0) {
-			JOptionPane.showMessageDialog(this, "No hay cuotas por pagar.", "Pagar cuota",
-					JOptionPane.INFORMATION_MESSAGE);
+			JOptionPane.showMessageDialog(this, "No hay cuotas por pagar.", "Pagar cuota", JOptionPane.INFORMATION_MESSAGE);
 		} else {
 
-			// Entrada de datos
+		// Entrada de datos
+		cuotasPagar = pedirCuotasPagar();
+		if (cuotasPagar > 0) {
 
-			cuotasPagar = pedirCuotasPagar();
-			if (cuotasPagar > 0) {
+		// Proceso de cálculo
+		cuotasPorPagar = cuotasPorPagar - cuotasPagar;
+		importe = calcularImportePago(cuotasPagar, cuotaUltimoCredito);
+		debeAun = calcularDeudaPendiente(cuotasPorPagar, cuotaUltimoCredito);
 
-				// Proceso de cálculo
-				cuotasPorPagar = cuotasPorPagar - cuotasPagar;
-				importe = calcularImportePago(cuotasPagar, cuotaUltimoCredito);
-				debeAun = calcularDeudaPendiente(cuotasPorPagar, cuotaUltimoCredito);
-
-				// Salida de resultados
-				mostrarPagoCuotas(cuotasPagar, importe, cuotasPorPagar, debeAun);
+		// Salida de resultados
+		mostrarPagoCuotas(cuotasPagar, importe, cuotasPorPagar, debeAun);
 			}
 		}
 	}
@@ -187,20 +184,16 @@ public class DlgCredito extends JDialog implements ActionListener {
 	int pedirCuotasPagar() {
 		int cantidad = 0;
 		String texto;
-
 		do {
-			texto = JOptionPane.showInputDialog(this, "¿Cuántas cuotas paga?\n(quedan " + cuotasPorPagar + ")",
-					"Pagar cuota", JOptionPane.QUESTION_MESSAGE);
+			texto = JOptionPane.showInputDialog(this, "¿Cuántas cuotas paga?\n(quedan " + cuotasPorPagar + ")", "Pagar cuota", JOptionPane.QUESTION_MESSAGE);
 			if (texto == null) {
 				return 0;
 			}
 			cantidad = Integer.parseInt(texto);
 			if (cantidad <= 0 || cantidad > cuotasPorPagar) {
-				JOptionPane.showMessageDialog(this, "Solo quedan " + cuotasPorPagar + " cuotas.", "Aviso",
-						JOptionPane.WARNING_MESSAGE);
+				JOptionPane.showMessageDialog(this, "Solo quedan " + cuotasPorPagar + " cuotas.", "Aviso", JOptionPane.WARNING_MESSAGE);
 			}
 		} while (cantidad <= 0 || cantidad > cuotasPorPagar);
-
 		return cantidad;
 	}
 
