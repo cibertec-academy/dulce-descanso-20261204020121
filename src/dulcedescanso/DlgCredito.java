@@ -170,7 +170,7 @@ public class DlgCredito extends JDialog implements ActionListener {
 		cuotasPagar = pedirCuotasPagar();
 		if (cuotasPagar > 0) {
 
-		// Proceso de cálculo
+		// Proceso de calculo
 		cuotasPorPagar = cuotasPorPagar - cuotasPagar;
 		importe = calcularImportePago(cuotasPagar, cuotaUltimoCredito);
 		debeAun = calcularDeudaPendiente(cuotasPorPagar, cuotaUltimoCredito);
