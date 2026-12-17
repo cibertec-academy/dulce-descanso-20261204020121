@@ -324,7 +324,7 @@ public class DlgCredito extends JDialog implements ActionListener {
 		importe = calcularImportePago(cuotasPagar, cuotaUltimoCredito);
 		debeAun = calcularDeudaPendiente(cuotasPorPagar, cuotaUltimoCredito);
 
-		// Salida de resultadoss
+		// Salida de resultados
 		mostrarPagoCuotas(cuotasPagar, importe, cuotasPorPagar, debeAun);
 			}
 		}
